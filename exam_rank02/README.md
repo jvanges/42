@@ -1,6 +1,6 @@
 # Exam Rank 02 — Entraînement 42
 
-Préparation complète à l'examen Rank 02 du tronc commun 42 : les **56 exercices**
+Préparation complète à l'examen Rank 02 du tronc commun 42 : les **57 exercices**
 possibles, résolus et commentés en français, organisés par niveau de difficulté.
 
 > ⚠️ Le vrai examen se déroule en environnement fermé et est corrigé par la
@@ -13,7 +13,7 @@ exam_rank02/
 ├── README.md
 ├── Makefile            # make / make test / make clean
 ├── level_1/            # 12 exercices — bases
-├── level_2/            # 19 exercices — chaînes et bits
+├── level_2/            # 20 exercices — chaînes et bits
 ├── level_3/            # 15 exercices — algorithmique
 └── level_4/            # 10 exercices — avancé (listes, split, itoa…)
     └── <exercice>/
@@ -56,11 +56,12 @@ cc -Wall -Wextra -Werror level_1/first_word/first_word.c
 | rev_print           | ft_strpbrk        | hidenp             | rostring           |
 | rot_13              | ft_strrev         | lcm                | sort_int_tab       |
 | rotone              | ft_strspn         | paramsum           | sort_list          |
-| search_and_replace  | is_power_of_2     | pgcd               |                    |
-| ulstr               | last_word         | print_hex          |                    |
-|                     | max               | rstr_capitalizer   |                    |
-|                     | print_bits        | str_capitalizer    |                    |
-|                     | reverse_bits      | tab_mult           |                    |
+| search_and_replace  | inter             | pgcd               |                    |
+| ulstr               | is_power_of_2     | print_hex          |                    |
+|                     | last_word         | rstr_capitalizer   |                    |
+|                     | max               | str_capitalizer    |                    |
+|                     | print_bits        | tab_mult           |                    |
+|                     | reverse_bits      |                    |                    |
 |                     | snake_to_camel    |                    |                    |
 |                     | swap_bits         |                    |                    |
 |                     | union             |                    |                    |
