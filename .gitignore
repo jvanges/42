@@ -1,2 +1,7 @@
 .claude/
 *.pdf
+*.o
+*.a
+*.d
+*.log
+build/
