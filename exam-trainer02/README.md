@@ -36,7 +36,7 @@ systemctl restart exam-trainer
 ```sh
 cargo build --release
 # /etc/exam-trainer/env (root 600) : EXAM_PASS_HASH=$(printf '<mdp>' | sha256sum)
-# systemd : exam-trainer.service (User=john, EXAM_DATA_DIR, EXAM_PORT=8080)
+# systemd : exam-trainer.service (User=<utilisateur>, EXAM_DATA_DIR, EXAM_PORT=8080)
 # torrc : HiddenServicePort 80 127.0.0.1:8080
 ```
 
