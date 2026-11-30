@@ -16,18 +16,17 @@
 static void	rot_13(char *str)
 {
 	char	c;
-	int		i = 0;
 
-	while (str[i])
+	while (*str)
 	{
-		if (str[i] >= 'a' && str[i] <= 'z')
-			c = (str[i] - 'a' + 13) % 26 + 'a';
-		else if (str[i] >= 'A' && str[i] <= 'Z')
-			c = (str[i] - 'A' + 13) % 26 + 'A';
+		if (*str >= 'a' && *str <= 'z')
+			c = (*str - 97 + 13) % 26 + 'a';
+		else if (*str >= 'A' && *str <= 'Z')
+			c = (*str - 65 + 13) % 26 + 'A';
 		else
-			c = str[i];
+			c = *str;
 		write(1, &c, 1);
-		i++;
+		str++;
 	}
 }
 
