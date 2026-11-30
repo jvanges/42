@@ -13,8 +13,8 @@
 int	*ft_range(int start, int end)
 {
 	int	*tab;
-	int	size = end - start;
-	int	i = 0;
+	long	size = (long)end - start;
+	long	i = 0;
 
 	if (size < 0)
 		size = -size;
@@ -27,7 +27,7 @@ int	*ft_range(int start, int end)
 		tab[i] = start;
 		if (start < end)
 			start++;
-		else
+		else if (start > end)
 			start--;
 		i++;
 	}

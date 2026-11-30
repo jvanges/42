@@ -16,7 +16,7 @@ static void	fill_zone(char **tab, t_point size, t_point cur, char target)
 {
 	if (cur.x < 0 || cur.x >= size.x || cur.y < 0 || cur.y >= size.y)
 		return ;
-	if (tab[cur.y][cur.x] != target)
+	if (target == 'F' || tab[cur.y][cur.x] != target)
 		return ;
 	tab[cur.y][cur.x] = 'F';
 	fill_zone(tab, size, (t_point){cur.x - 1, cur.y}, target);

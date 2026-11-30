@@ -33,8 +33,10 @@ int	ft_atoi_base(const char *str, int str_base)
 			break ;
 		if (value >= str_base)
 			break ;
-		result = result * str_base + value;
+		result = result * str_base - value;
 		str++;
 	}
-	return (result * sign);
+	if (sign == 1)
+		return (-result);
+	return (result);
 }
