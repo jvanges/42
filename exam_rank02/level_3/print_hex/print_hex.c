@@ -6,31 +6,35 @@
 
 #include <unistd.h>
 
-/* Affiche n en base 16 de manière récursive (chiffres de poids fort
-** en premier). */
-static void	ft_puthex(unsigned int n)
+/*
+** Affiche n en base 16 de manière récursive : les chiffres de poids fort
+** sont écrits avant le chiffre courant. L'appel avec zéro affiche bien 0.
+*/
+void	ft_puthex(unsigned int n)
 {
-	char	*base = "0123456789abcdef";
+	char	*base;
 
+	base = "0123456789abcdef";
 	if (n >= 16)
 		ft_puthex(n / 16);
 	write(1, &base[n % 16], 1);
 }
 
-/* Conversion simple : le sujet garantit un nombre positif ou nul. */
-static int	ft_atoi(char *str)
-{
-	int	n = 0;
-
-	while (*str >= '0' && *str <= '9')
-		n = n * 10 + (*str++ - '0');
-	return (n);
-}
-
+/*
+** Le main convertit directement les chiffres décimaux en avançant dans
+** argv[1], puis transmet l'entier non signé obtenu à ft_puthex.
+*/
 int	main(int argc, char **argv)
 {
+	unsigned int	n;
+
 	if (argc == 2)
-		ft_puthex((unsigned int)ft_atoi(argv[1]));
+	{
+		n = 0;
+		while (*argv[1] >= '0' && *argv[1] <= '9')
+			n = n * 10 + (*argv[1]++ - '0');
+		ft_puthex(n);
+	}
 	write(1, "\n", 1);
 	return (0);
 }
