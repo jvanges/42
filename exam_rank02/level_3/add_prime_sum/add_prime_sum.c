@@ -7,10 +7,11 @@
 #include <unistd.h>
 
 /* Affiche un long en décimal avec write (la somme peut dépasser un int). */
-static void	ft_putnbr_long(long n)
+void	ft_putnbr_long(long n)
 {
-	char	c = (n % 10) + '0';
+	char	c;
 
+	c = n % 10 + '0';
 	if (n >= 10)
 		ft_putnbr_long(n / 10);
 	write(1, &c, 1);
@@ -20,10 +21,11 @@ static void	ft_putnbr_long(long n)
 ** Teste la primalité par division : il suffit de vérifier les diviseurs
 ** jusqu'à la racine carrée de n (i * i <= n).
 */
-static int	is_prime(int n)
+int	is_prime(int n)
 {
-	int	i = 2;
+	int	i;
 
+	i = 2;
 	if (n < 2)
 		return (0);
 	while (i * i <= n)
@@ -36,35 +38,28 @@ static int	is_prime(int n)
 }
 
 /*
-** Convertit la chaîne en entier strictement positif.
-** Retourne -1 si la chaîne est vide ou contient autre chose que des chiffres.
+** La conversion est intégrée au main : seuls les arguments entièrement
+** composés de chiffres sont acceptés. Si un autre caractère est rencontré,
+** sum reste nul. Sinon, on additionne les nombres premiers jusqu'à n.
 */
-static int	ft_atoi_pos(char *str)
-{
-	int	n = 0;
-
-	if (!*str)
-		return (-1);
-	while (*str)
-	{
-		if (*str < '0' || *str > '9')
-			return (-1);
-		n = n * 10 + (*str - '0');
-		str++;
-	}
-	return (n);
-}
-
 int	main(int argc, char **argv)
 {
 	int		n;
 	int		i;
-	long	sum = 0;
+	int		j;
+	long	sum;
 
+	sum = 0;
 	if (argc == 2)
 	{
-		n = ft_atoi_pos(argv[1]);
-		if (n > 0)
+		n = 0;
+		j = 0;
+		while (argv[1][j] >= '0' && argv[1][j] <= '9')
+		{
+			n = n * 10 + argv[1][j] - '0';
+			j++;
+		}
+		if (argv[1][j] == '\0')
 		{
 			i = 2;
 			while (i <= n)
