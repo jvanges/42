@@ -1,5 +1,17 @@
+/*
+** snake_to_camel.c
+** Auteur : jvan-ges
+** Convertit une chaîne snake_case en lowerCamelCase (programme).
+*/
+
 #include <unistd.h>
 
+/*
+** Le '_' est le séparateur de mots : on ne l'affiche pas, mais il indique
+** que la lettre suivante doit passer en majuscule (-32 dans la table ASCII).
+** Le drapeau uppercase retarde la conversion jusqu'au prochain caractère ;
+** celui-ci est ensuite affiché et le drapeau est remis à zéro.
+*/
 int	main(int argc, char **argv)
 {
 	int	uppercase = 0;
