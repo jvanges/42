@@ -5,31 +5,18 @@
 */
 
 /*
-** Renvoie la valeur numérique d'un caractère hexadécimal,
-** ou -1 si le caractère n'est pas un chiffre valide.
-*/
-static int	char_value(char c)
-{
-	if (c >= '0' && c <= '9')
-		return (c - '0');
-	if (c >= 'a' && c <= 'f')
-		return (c - 'a' + 10);
-	if (c >= 'A' && c <= 'F')
-		return (c - 'A' + 10);
-	return (-1);
-}
-
-/*
-** Le signe '-' n'est pris en compte qu'en premier caractère.
-** On s'arrête dès qu'un caractère n'appartient pas à la base demandée
-** (valeur >= str_base ou caractère invalide), comme le ferait atoi.
+** Le signe '-' n'est pris en compte qu'en premier caractère. Chaque chiffre
+** est converti directement dans la boucle ; on s'arrête dès qu'un caractère
+** est invalide ou ne fait pas partie de la base demandée, comme avec atoi.
 */
 int	ft_atoi_base(const char *str, int str_base)
 {
-	int	sign = 1;
-	int	result = 0;
+	int	sign;
+	int	result;
 	int	value;
 
+	sign = 1;
+	result = 0;
 	if (str_base < 2 || str_base > 16)
 		return (0);
 	if (*str == '-')
@@ -39,8 +26,15 @@ int	ft_atoi_base(const char *str, int str_base)
 	}
 	while (*str)
 	{
-		value = char_value(*str);
-		if (value < 0 || value >= str_base)
+		if (*str >= '0' && *str <= '9')
+			value = *str - '0';
+		else if (*str >= 'a' && *str <= 'f')
+			value = *str - 'a' + 10;
+		else if (*str >= 'A' && *str <= 'F')
+			value = *str - 'A' + 10;
+		else
+			break ;
+		if (value >= str_base)
 			break ;
 		result = result * str_base + value;
 		str++;
