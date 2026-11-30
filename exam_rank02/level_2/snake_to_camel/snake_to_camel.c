@@ -14,15 +14,14 @@
 */
 int	main(int argc, char **argv)
 {
-	int		i = 0;
 	int		cap = 0;
 	char	c;
 
 	if (argc == 2)
 	{
-		while (argv[1][i])
+		while (*argv[1])
 		{
-			c = argv[1][i];
+			c = *argv[1];
 			if (c == '_')
 				cap = 1;
 			else
@@ -32,7 +31,7 @@ int	main(int argc, char **argv)
 				cap = 0;
 				write(1, &c, 1);
 			}
-			i++;
+			argv[1]++;
 		}
 	}
 	write(1, "\n", 1);

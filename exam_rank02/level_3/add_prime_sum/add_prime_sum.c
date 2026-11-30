@@ -42,16 +42,15 @@ static int	is_prime(int n)
 static int	ft_atoi_pos(char *str)
 {
 	int	n = 0;
-	int	i = 0;
 
-	if (!str[0])
+	if (!*str)
 		return (-1);
-	while (str[i])
+	while (*str)
 	{
-		if (str[i] < '0' || str[i] > '9')
+		if (*str < '0' || *str > '9')
 			return (-1);
-		n = n * 10 + (str[i] - '0');
-		i++;
+		n = n * 10 + (*str - '0');
+		str++;
 	}
 	return (n);
 }

@@ -12,13 +12,10 @@
 */
 static int	nb_len(long n)
 {
-	int	len = 1;
+	int	len = 1 + (n < 0);
 
 	if (n < 0)
-	{
-		len++;
 		n = -n;
-	}
 	while (n >= 10)
 	{
 		n /= 10;
@@ -46,12 +43,10 @@ char	*ft_itoa(int nbr)
 		str[0] = '-';
 		n = -n;
 	}
-	if (n == 0)
-		str[0] = '0';
-	while (n > 0)
+	do
 	{
 		str[--len] = (n % 10) + '0';
 		n /= 10;
-	}
+	} while (n > 0);
 	return (str);
 }

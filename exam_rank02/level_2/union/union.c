@@ -15,16 +15,14 @@
 */
 static void	print_unique(char *str, char *seen)
 {
-	int	i = 0;
-
-	while (str[i])
+	while (*str)
 	{
-		if (!seen[(unsigned char)str[i]])
+		if (!seen[(unsigned char)*str])
 		{
-			seen[(unsigned char)str[i]] = 1;
-			write(1, &str[i], 1);
+			seen[(unsigned char)*str] = 1;
+			write(1, str, 1);
 		}
-		i++;
+		str++;
 	}
 }
 

@@ -27,16 +27,15 @@ static char	to_lower(char c)
 static void	rstr_cap(char *str)
 {
 	char	c;
-	int		i = 0;
 
-	while (str[i])
+	while (*str)
 	{
-		c = to_lower(str[i]);
-		if ((is_space(str[i + 1]) || str[i + 1] == '\0')
+		c = to_lower(*str);
+		if ((is_space(str[1]) || str[1] == '\0')
 			&& c >= 'a' && c <= 'z')
 			c -= 32;
 		write(1, &c, 1);
-		i++;
+		str++;
 	}
 }
 
@@ -44,16 +43,13 @@ int	main(int argc, char **argv)
 {
 	int	i = 1;
 
-	if (argc > 1)
+	while (i < argc)
 	{
-		while (i < argc)
-		{
-			rstr_cap(argv[i]);
-			write(1, "\n", 1);
-			i++;
-		}
+		rstr_cap(argv[i]);
+		write(1, "\n", 1);
+		i++;
 	}
-	else
+	if (argc <= 1)
 		write(1, "\n", 1);
 	return (0);
 }

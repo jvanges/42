@@ -26,17 +26,15 @@ static void	put_nchar(char c, int n)
 */
 static void	repeat_alpha(char *str)
 {
-	int	i = 0;
-
-	while (str[i])
+	while (*str)
 	{
-		if (str[i] >= 'a' && str[i] <= 'z')
-			put_nchar(str[i], str[i] - 'a' + 1);
-		else if (str[i] >= 'A' && str[i] <= 'Z')
-			put_nchar(str[i], str[i] - 'A' + 1);
+		if (*str >= 'a' && *str <= 'z')
+			put_nchar(*str, *str - 'a' + 1);
+		else if (*str >= 'A' && *str <= 'Z')
+			put_nchar(*str, *str - 'A' + 1);
 		else
-			write(1, &str[i], 1);
-		i++;
+			write(1, str, 1);
+		str++;
 	}
 }
 

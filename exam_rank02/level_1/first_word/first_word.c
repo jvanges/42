@@ -13,14 +13,12 @@
 */
 static void	first_word(char *str)
 {
-	int	i = 0;
-
-	while (str[i] == ' ' || str[i] == '\t')
-		i++;
-	while (str[i] != ' ' && str[i] != '\t' && str[i] != '\0')
+	while (*str == ' ' || *str == '\t')
+		str++;
+	while (*str && *str != ' ' && *str != '\t')
 	{
-		write(1, &str[i], 1);
-		i++;
+		write(1, str, 1);
+		str++;
 	}
 }
 

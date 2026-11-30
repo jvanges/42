@@ -13,15 +13,13 @@
 */
 static void	search_and_replace(char *str, char search, char replace)
 {
-	int	i = 0;
-
-	while (str[i])
+	while (*str)
 	{
-		if (str[i] == search)
+		if (*str == search)
 			write(1, &replace, 1);
 		else
-			write(1, &str[i], 1);
-		i++;
+			write(1, str, 1);
+		str++;
 	}
 }
 

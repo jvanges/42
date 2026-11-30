@@ -26,25 +26,24 @@ static int	char_value(char c)
 */
 int	ft_atoi_base(const char *str, int str_base)
 {
-	int	i = 0;
 	int	sign = 1;
 	int	result = 0;
 	int	value;
 
 	if (str_base < 2 || str_base > 16)
 		return (0);
-	if (str[i] == '-')
+	if (*str == '-')
 	{
 		sign = -1;
-		i++;
+		str++;
 	}
-	while (str[i])
+	while (*str)
 	{
-		value = char_value(str[i]);
+		value = char_value(*str);
 		if (value < 0 || value >= str_base)
 			break ;
 		result = result * str_base + value;
-		i++;
+		str++;
 	}
 	return (result * sign);
 }

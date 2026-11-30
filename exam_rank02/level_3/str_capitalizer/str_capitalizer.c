@@ -42,16 +42,13 @@ int	main(int argc, char **argv)
 {
 	int	i = 1;
 
-	if (argc > 1)
+	while (i < argc)
 	{
-		while (i < argc)
-		{
-			str_cap(argv[i]);
-			write(1, "\n", 1);
-			i++;
-		}
+		str_cap(argv[i]);
+		write(1, "\n", 1);
+		i++;
 	}
-	else
+	if (argc <= 1)
 		write(1, "\n", 1);
 	return (0);
 }
