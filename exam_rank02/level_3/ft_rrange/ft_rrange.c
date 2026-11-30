@@ -7,29 +7,30 @@
 #include <stdlib.h>
 
 /*
-** Même logique que ft_range, mais le tableau commence à end et se termine
-** à start : le sens du remplissage est inversé.
+** Même logique que ft_range, mais chaque case reçoit end, qui est ensuite
+** incrémenté ou décrémenté afin que le tableau se termine à start.
 */
 int	*ft_rrange(int start, int end)
 {
 	int	*tab;
 	int	size;
-	int	i = 0;
-	int	step = -1;
+	int	i;
 
-	if (start <= end)
-		size = end - start + 1;
-	else
-	{
-		size = start - end + 1;
-		step = 1;
-	}
-	tab = malloc(sizeof(*tab) * size);
+	size = end - start;
+	if (size < 0)
+		size = -size;
+	size++;
+	tab = malloc(sizeof(int) * size);
 	if (!tab)
 		return (NULL);
+	i = 0;
 	while (i < size)
 	{
-		tab[i] = end + i * step;
+		tab[i] = end;
+		if (end < start)
+			end++;
+		else
+			end--;
 		i++;
 	}
 	return (tab);
