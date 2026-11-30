@@ -6,7 +6,7 @@
 
 char	**make_area(char **zone, t_point size)
 {
-	char	**new = malloc(sizeof(char *) * size.y);
+	char	**new = malloc(sizeof(*new) * size.y);
 
 	for (int i = 0; i < size.y; ++i)
 	{

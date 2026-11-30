@@ -19,7 +19,7 @@ char	*ft_strdup(char *src)
 
 	while (src[len])
 		len++;
-	dup = malloc(sizeof(char) * (len + 1));
+	dup = malloc(len + 1);
 	if (!dup)
 		return (NULL);
 	while (i < len)

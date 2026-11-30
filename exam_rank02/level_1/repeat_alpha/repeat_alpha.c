@@ -28,7 +28,7 @@ static void	repeat_alpha(char *str)
 {
 	int	i = 0;
 
-	while (str[i] != '\0')
+	while (str[i])
 	{
 		if (str[i] >= 'a' && str[i] <= 'z')
 			put_nchar(str[i], str[i] - 'a' + 1);

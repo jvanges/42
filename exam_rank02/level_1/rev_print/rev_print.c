@@ -15,7 +15,7 @@ static void	rev_print(char *str)
 {
 	int	i = 0;
 
-	while (str[i] != '\0')
+	while (str[i])
 		i++;
 	while (i > 0)
 	{

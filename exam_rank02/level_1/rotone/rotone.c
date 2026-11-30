@@ -17,7 +17,7 @@ static void	rotone(char *str)
 	char	c;
 	int		i = 0;
 
-	while (str[i] != '\0')
+	while (str[i])
 	{
 		if (str[i] >= 'a' && str[i] <= 'z')
 			c = (str[i] - 'a' + 1) % 26 + 'a';

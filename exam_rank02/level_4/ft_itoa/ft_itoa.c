@@ -36,7 +36,7 @@ char	*ft_itoa(int nbr)
 {
 	long	n = nbr;
 	int		len = nb_len(n);
-	char	*str = (char *)malloc(sizeof(char) * (len + 1));
+	char	*str = malloc(len + 1);
 
 	if (!str)
 		return (NULL);

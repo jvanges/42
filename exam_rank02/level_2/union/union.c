@@ -30,13 +30,10 @@ static void	print_unique(char *str, char *seen)
 
 int	main(int argc, char **argv)
 {
-	char	seen[256];
-	int		i = 0;
+	char	seen[256] = {0};
 
 	if (argc == 3)
 	{
-		while (i < 256)
-			seen[i++] = 0;
 		print_unique(argv[1], seen);
 		print_unique(argv[2], seen);
 	}

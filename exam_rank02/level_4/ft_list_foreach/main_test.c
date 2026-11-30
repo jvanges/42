@@ -25,7 +25,7 @@ static void	upper_data(void *data)
 
 static t_list	*new_node(void *data)
 {
-	t_list	*node = malloc(sizeof(t_list));
+	t_list	*node = malloc(sizeof(*node));
 
 	node->data = data;
 	node->next = NULL;

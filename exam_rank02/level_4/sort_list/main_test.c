@@ -17,7 +17,7 @@ int	descending(int a, int b)
 
 static t_list	*new_node(int data)
 {
-	t_list	*node = malloc(sizeof(t_list));
+	t_list	*node = malloc(sizeof(*node));
 
 	node->data = data;
 	node->next = NULL;

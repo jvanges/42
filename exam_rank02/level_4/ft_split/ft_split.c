@@ -42,7 +42,7 @@ static int	count_words(char *str)
 */
 static char	*word_dup(char *str, int start, int end)
 {
-	char	*word = (char *)malloc(sizeof(char) * (end - start + 1));
+	char	*word = malloc(end - start + 1);
 	int		i = 0;
 
 	if (!word)
@@ -60,7 +60,7 @@ static char	*word_dup(char *str, int start, int end)
 */
 char	**ft_split(char *str)
 {
-	char	**tab = (char **)malloc(sizeof(char *) * (count_words(str) + 1));
+	char	**tab = malloc(sizeof(*tab) * (count_words(str) + 1));
 	int		i = 0;
 	int		j = 0;
 	int		start;

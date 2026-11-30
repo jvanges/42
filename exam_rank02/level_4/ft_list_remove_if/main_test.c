@@ -18,7 +18,7 @@ static int	cmp_str(void *a, void *b)
 */
 static t_list	*new_node(char *str)
 {
-	t_list	*node = malloc(sizeof(t_list));
+	t_list	*node = malloc(sizeof(*node));
 
 	node->data = str;
 	node->next = NULL;
