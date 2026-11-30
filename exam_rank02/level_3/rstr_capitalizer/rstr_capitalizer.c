@@ -11,11 +11,6 @@ static int	is_space(char c)
 	return (c == ' ' || c == '\t');
 }
 
-static int	is_letter(char c)
-{
-	return ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'));
-}
-
 static char	to_lower(char c)
 {
 	if (c >= 'A' && c <= 'Z')
@@ -37,7 +32,8 @@ static void	rstr_cap(char *str)
 	while (str[i])
 	{
 		c = to_lower(str[i]);
-		if (is_letter(str[i]) && (is_space(str[i + 1]) || str[i + 1] == '\0'))
+		if ((is_space(str[i + 1]) || str[i + 1] == '\0')
+			&& c >= 'a' && c <= 'z')
 			c -= 32;
 		write(1, &c, 1);
 		i++;

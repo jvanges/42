@@ -9,21 +9,12 @@
 /*
 ** Algorithme : on parcourt la chaîne de la fin vers le début.
 ** Pour chaque mot rencontré : on saute les espaces/tabulations, on mémorise
-** la fin du mot, on recule jusqu'à son début, puis on l'écrit lettre par
-** lettre. Un espace sépare les mots (seulement s'il reste un mot après).
+** la fin du mot, on recule jusqu'à son début, puis on l'écrit. Un espace
+** sépare les mots (seulement s'il reste un mot après).
 */
 static int	is_space(char c)
 {
 	return (c == ' ' || c == '\t');
-}
-
-static void	print_word(char *str, int start, int end)
-{
-	while (start <= end)
-	{
-		write(1, &str[start], 1);
-		start++;
-	}
 }
 
 int	main(int argc, char **argv)
@@ -48,7 +39,7 @@ int	main(int argc, char **argv)
 				i--;
 			if (!first)
 				write(1, " ", 1);
-			print_word(argv[1], i + 1, end);
+			write(1, argv[1] + i + 1, end - i);
 			first = 0;
 		}
 	}

@@ -25,14 +25,9 @@ static int	count_words(char *str)
 
 	while (str[i])
 	{
-		while (str[i] && is_sep(str[i]))
-			i++;
-		if (str[i])
-		{
+		if (!is_sep(str[i]) && (i == 0 || is_sep(str[i - 1])))
 			count++;
-			while (str[i] && !is_sep(str[i]))
-				i++;
-		}
+		i++;
 	}
 	return (count);
 }

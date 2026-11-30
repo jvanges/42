@@ -38,16 +38,13 @@ int	main(int argc, char **argv)
 	{
 		while (argv[1][i])
 		{
-			j = 0;
-			while (argv[2][j])
+			if (is_first_occurrence(argv[1], argv[1][i], i))
 			{
-				if (argv[1][i] == argv[2][j]
-					&& is_first_occurrence(argv[1], argv[1][i], i))
-				{
+				j = 0;
+				while (argv[2][j] && argv[1][i] != argv[2][j])
+					j++;
+				if (argv[2][j])
 					write(1, &argv[1][i], 1);
-					break ;
-				}
-				j++;
 			}
 			i++;
 		}

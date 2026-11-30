@@ -12,7 +12,7 @@
 ** espaces/tabs terminaux pour marquer la fin du dernier mot, puis on
 ** recule encore jusqu'au début de ce mot. Il ne reste qu'à afficher
 ** les caractères entre ces deux bornes. Si la chaîne ne contient que
-** des espaces/tabs, start dépasse end et rien n'est écrit.
+** des espaces/tabs, les bornes se croisent et rien n'est écrit.
 */
 int	main(int argc, char **argv)
 {
@@ -30,11 +30,7 @@ int	main(int argc, char **argv)
 		while (i >= 0 && argv[1][i] != ' ' && argv[1][i] != '\t')
 			i--;
 		i++;
-		while (i <= end)
-		{
-			write(1, &argv[1][i], 1);
-			i++;
-		}
+		write(1, argv[1] + i, end - i + 1);
 	}
 	write(1, "\n", 1);
 	return (0);

@@ -7,7 +7,7 @@
 #include <unistd.h>
 
 /*
-** Algorithme : on isole le premier mot (indices start..end), puis on
+** Algorithme : on isole le premier mot (entre start et i), puis on
 ** affiche tous les mots suivants séparés par UN seul espace, puis le
 ** premier mot à la fin. Les espaces/tabulations en trop sont ignorés.
 */
@@ -42,7 +42,6 @@ int	main(int argc, char **argv)
 {
 	int	i = 0;
 	int	start;
-	int	end;
 
 	if (argc >= 2)
 	{
@@ -51,14 +50,9 @@ int	main(int argc, char **argv)
 		start = i;
 		while (argv[1][i] && !is_space(argv[1][i]))
 			i++;
-		end = i;
-		if (print_rest(argv[1], i) && start < end)
+		if (print_rest(argv[1], i) && start < i)
 			write(1, " ", 1);
-		while (start < end)
-		{
-			write(1, &argv[1][start], 1);
-			start++;
-		}
+		write(1, argv[1] + start, i - start);
 	}
 	write(1, "\n", 1);
 	return (0);
