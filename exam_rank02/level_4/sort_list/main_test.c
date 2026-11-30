@@ -17,9 +17,8 @@ int	descending(int a, int b)
 
 static t_list	*new_node(int data)
 {
-	t_list	*node;
+	t_list	*node = malloc(sizeof(t_list));
 
-	node = malloc(sizeof(t_list));
 	node->data = data;
 	node->next = NULL;
 	return (node);
@@ -27,9 +26,8 @@ static t_list	*new_node(int data)
 
 static t_list	*build(int *vals, int n)
 {
-	t_list	*head;
+	t_list	*head = NULL;
 
-	head = NULL;
 	while (--n >= 0)
 	{
 		t_list	*node = new_node(vals[n]);
@@ -63,9 +61,8 @@ static void	free_list(t_list *list)
 
 static void	test(int *vals, int n, char *label, int (*cmp)(int, int))
 {
-	t_list	*list;
+	t_list	*list = build(vals, n);
 
-	list = build(vals, n);
 	printf("%s\nAvant  : ", label);
 	print_list(list);
 	list = sort_list(list, cmp);

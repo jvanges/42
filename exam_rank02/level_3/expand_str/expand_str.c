@@ -26,12 +26,11 @@ int	main(int argc, char **argv)
 {
 	char	*s;
 	char	*start;
-	int		first;
+	int		first = 1;
 
 	if (argc == 2)
 	{
 		s = argv[1];
-		first = 1;
 		while (*s)
 		{
 			if (!is_space(*s))

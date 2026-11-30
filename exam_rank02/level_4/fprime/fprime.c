@@ -17,14 +17,13 @@
 int	main(int argc, char **argv)
 {
 	int	nbr;
-	int	div;
+	int	div = 2;
 
 	if (argc == 2)
 	{
 		nbr = atoi(argv[1]);
 		if (nbr == 1)
 			printf("1");
-		div = 2;
 		while (nbr >= div)
 		{
 			if (nbr % div == 0)

@@ -14,8 +14,8 @@ int	*ft_range(int start, int end)
 {
 	int	*tab;
 	int	size;
-	int	i;
-	int	step;
+	int	i = 0;
+	int	step = 1;
 
 	if (start <= end)
 		size = end - start + 1;
@@ -24,10 +24,8 @@ int	*ft_range(int start, int end)
 	tab = malloc(sizeof(int) * size);
 	if (!tab)
 		return (NULL);
-	step = 1;
 	if (start > end)
 		step = -1;
-	i = 0;
 	while (i < size)
 	{
 		tab[i] = start + i * step;

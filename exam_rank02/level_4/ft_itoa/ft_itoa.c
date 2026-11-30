@@ -12,9 +12,8 @@
 */
 static int	nb_len(long n)
 {
-	int	len;
+	int	len = 1;
 
-	len = 1;
 	if (n < 0)
 	{
 		len++;
@@ -35,13 +34,10 @@ static int	nb_len(long n)
 */
 char	*ft_itoa(int nbr)
 {
-	long	n;
-	int		len;
-	char	*str;
+	long	n = nbr;
+	int		len = nb_len(n);
+	char	*str = (char *)malloc(sizeof(char) * (len + 1));
 
-	n = nbr;
-	len = nb_len(n);
-	str = (char *)malloc(sizeof(char) * (len + 1));
 	if (!str)
 		return (NULL);
 	str[len] = '\0';

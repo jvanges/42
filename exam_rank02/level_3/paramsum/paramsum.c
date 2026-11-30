@@ -9,11 +9,10 @@
 /* printf n'est pas autorisé : on affiche l'entier chiffre par chiffre. */
 static void	ft_putnbr(int n)
 {
-	char	c;
+	char	c = (n % 10) + '0';
 
 	if (n >= 10)
 		ft_putnbr(n / 10);
-	c = (n % 10) + '0';
 	write(1, &c, 1);
 }
 

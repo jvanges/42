@@ -15,9 +15,8 @@
 */
 static void	print_unique(char *str, char *seen)
 {
-	int	i;
+	int	i = 0;
 
-	i = 0;
 	while (str[i])
 	{
 		if (!seen[(unsigned char)str[i]])
@@ -32,11 +31,10 @@ static void	print_unique(char *str, char *seen)
 int	main(int argc, char **argv)
 {
 	char	seen[256];
-	int		i;
+	int		i = 0;
 
 	if (argc == 3)
 	{
-		i = 0;
 		while (i < 256)
 			seen[i++] = 0;
 		print_unique(argv[1], seen);

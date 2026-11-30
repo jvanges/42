@@ -20,11 +20,9 @@ static int	is_sep(char c)
 */
 static int	count_words(char *str)
 {
-	int	count;
-	int	i;
+	int	count = 0;
+	int	i = 0;
 
-	count = 0;
-	i = 0;
 	while (str[i])
 	{
 		while (str[i] && is_sep(str[i]))
@@ -44,13 +42,11 @@ static int	count_words(char *str)
 */
 static char	*word_dup(char *str, int start, int end)
 {
-	char	*word;
-	int		i;
+	char	*word = (char *)malloc(sizeof(char) * (end - start + 1));
+	int		i = 0;
 
-	word = (char *)malloc(sizeof(char) * (end - start + 1));
 	if (!word)
 		return (NULL);
-	i = 0;
 	while (start < end)
 		word[i++] = str[start++];
 	word[i] = '\0';
@@ -64,16 +60,13 @@ static char	*word_dup(char *str, int start, int end)
 */
 char	**ft_split(char *str)
 {
-	char	**tab;
-	int		i;
-	int		j;
+	char	**tab = (char **)malloc(sizeof(char *) * (count_words(str) + 1));
+	int		i = 0;
+	int		j = 0;
 	int		start;
 
-	tab = (char **)malloc(sizeof(char *) * (count_words(str) + 1));
 	if (!tab)
 		return (NULL);
-	i = 0;
-	j = 0;
 	while (str[i])
 	{
 		while (str[i] && is_sep(str[i]))

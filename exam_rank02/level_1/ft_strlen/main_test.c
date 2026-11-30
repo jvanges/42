@@ -11,9 +11,8 @@ int	ft_strlen(char *str);
 */
 int	main(void)
 {
-	int	errors;
+	int	errors = 0;
 
-	errors = 0;
 	errors += (ft_strlen("") != (int)strlen(""));
 	errors += (ft_strlen("a") != (int)strlen("a"));
 	errors += (ft_strlen("Hello, 42!") != (int)strlen("Hello, 42!"));

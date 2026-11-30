@@ -15,12 +15,11 @@
 */
 int	main(int argc, char **argv)
 {
-	int		i;
+	int		i = 0;
 	char	c;
 
 	if (argc == 2)
 	{
-		i = 0;
 		while (argv[1][i])
 		{
 			c = argv[1][i];

@@ -14,14 +14,12 @@
 */
 int	main(int argc, char **argv)
 {
-	int		i;
-	int		cap;
+	int		i = 0;
+	int		cap = 0;
 	char	c;
 
 	if (argc == 2)
 	{
-		i = 0;
-		cap = 0;
 		while (argv[1][i])
 		{
 			c = argv[1][i];

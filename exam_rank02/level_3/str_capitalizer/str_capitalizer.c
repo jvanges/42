@@ -26,9 +26,8 @@ static char	to_lower(char c)
 static void	str_cap(char *str)
 {
 	char	c;
-	int		i;
+	int		i = 0;
 
-	i = 0;
 	while (str[i])
 	{
 		c = to_lower(str[i]);
@@ -41,11 +40,10 @@ static void	str_cap(char *str)
 
 int	main(int argc, char **argv)
 {
-	int	i;
+	int	i = 1;
 
 	if (argc > 1)
 	{
-		i = 1;
 		while (i < argc)
 		{
 			str_cap(argv[i]);

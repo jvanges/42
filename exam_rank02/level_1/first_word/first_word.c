@@ -13,9 +13,8 @@
 */
 static void	first_word(char *str)
 {
-	int	i;
+	int	i = 0;
 
-	i = 0;
 	while (str[i] == ' ' || str[i] == '\t')
 		i++;
 	while (str[i] != ' ' && str[i] != '\t' && str[i] != '\0')

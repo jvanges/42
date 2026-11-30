@@ -18,9 +18,8 @@ static int	is_space(char c)
 
 static int	print_rest(char *str, int i)
 {
-	int	printed;
+	int	printed = 0;
 
-	printed = 0;
 	while (str[i])
 	{
 		while (str[i] && is_space(str[i]))
@@ -41,13 +40,12 @@ static int	print_rest(char *str, int i)
 
 int	main(int argc, char **argv)
 {
-	int	i;
+	int	i = 0;
 	int	start;
 	int	end;
 
 	if (argc >= 2)
 	{
-		i = 0;
 		while (is_space(argv[1][i]))
 			i++;
 		start = i;

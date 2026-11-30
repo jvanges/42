@@ -18,9 +18,8 @@ static int	cmp_str(void *a, void *b)
 */
 static t_list	*new_node(char *str)
 {
-	t_list	*node;
+	t_list	*node = malloc(sizeof(t_list));
 
-	node = malloc(sizeof(t_list));
 	node->data = str;
 	node->next = NULL;
 	return (node);
@@ -28,11 +27,9 @@ static t_list	*new_node(char *str)
 
 static t_list	*build(char **vals, int n)
 {
-	t_list	*head;
-	int		i;
+	t_list	*head = NULL;
+	int		i = n - 1;
 
-	head = NULL;
-	i = n - 1;
 	while (i >= 0)
 	{
 		t_list	*node = new_node(vals[i]);
@@ -69,10 +66,9 @@ static void	free_list(t_list *list)
 
 static void	run(char **vals, int n, char *ref)
 {
-	t_list	*list;
+	t_list	*list = build(vals, n);
 
 	printf("Avant  : ");
-	list = build(vals, n);
 	print_list(list);
 	ft_list_remove_if(&list, ref, cmp_str);
 	printf("Après suppression de \"%s\" : ", ref);

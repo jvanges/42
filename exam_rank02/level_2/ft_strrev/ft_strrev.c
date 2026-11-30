@@ -11,14 +11,12 @@
 */
 char	*ft_strrev(char *str)
 {
-	int		i;
-	int		len;
+	int		i = 0;
+	int		len = 0;
 	char	tmp;
 
-	len = 0;
 	while (str[len])
 		len++;
-	i = 0;
 	while (i < len / 2)
 	{
 		tmp = str[i];

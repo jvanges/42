@@ -6,9 +6,8 @@
 
 char	**make_area(char **zone, t_point size)
 {
-	char	**new;
+	char	**new = malloc(sizeof(char *) * size.y);
 
-	new = malloc(sizeof(char *) * size.y);
 	for (int i = 0; i < size.y; ++i)
 	{
 		new[i] = malloc(size.x + 1);
@@ -43,10 +42,9 @@ int	main(void)
 		"10110001",
 		"11100001",
 	};
-	char	**area;
+	char	**area = make_area(zone, size);
 
 	printf("--- Exemple du sujet (begin = {7, 4}) ---\n");
-	area = make_area(zone, size);
 	print_area(area, size);
 	flood_fill(area, size, (t_point){7, 4});
 	print_area(area, size);

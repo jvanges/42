@@ -10,13 +10,10 @@ void	ft_swap(int *a, int *b);
 */
 int	main(void)
 {
-	int		a;
-	int		b;
-	int		errors;
+	int		a = 42;
+	int		b = -7;
+	int		errors = 0;
 
-	errors = 0;
-	a = 42;
-	b = -7;
 	ft_swap(&a, &b);
 	printf("swap 42 / -7     : a=%d b=%d (attendu a=-7 b=42) %s\n", a, b,
 		(a == -7 && b == 42) ? "OK" : "KO");

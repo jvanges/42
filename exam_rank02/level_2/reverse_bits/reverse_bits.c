@@ -13,11 +13,9 @@
 */
 unsigned char	reverse_bits(unsigned char octet)
 {
-	unsigned char	result;
-	int				i;
+	unsigned char	result = 0;
+	int				i = 0;
 
-	result = 0;
-	i = 0;
 	while (i < 8)
 	{
 		result = (result << 1) | (octet & 1);

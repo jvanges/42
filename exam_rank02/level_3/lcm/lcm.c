@@ -24,10 +24,9 @@ static unsigned int	hcf(unsigned int a, unsigned int b)
 
 unsigned int	lcm(unsigned int a, unsigned int b)
 {
-	unsigned int	div;
+	unsigned int	div = hcf(a, b);
 
 	if (a == 0 || b == 0)
 		return (0);
-	div = hcf(a, b);
 	return (a / div * b);
 }

@@ -8,17 +8,15 @@ char	**ft_split(char *str);
 
 static void	test(char *str)
 {
-	char	**tab;
-	int		i;
+	char	**tab = ft_split(str);
+	int		i = 0;
 
 	printf("ft_split(\"%s\") :\n", str);
-	tab = ft_split(str);
 	if (!tab)
 	{
 		printf("  NULL (malloc échoué)\n\n");
 		return ;
 	}
-	i = 0;
 	while (tab[i])
 	{
 		printf("  tab[%d] = \"%s\"\n", i, tab[i]);

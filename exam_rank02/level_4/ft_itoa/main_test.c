@@ -8,9 +8,8 @@ char	*ft_itoa(int nbr);
 
 static void	test(int n)
 {
-	char	*str;
+	char	*str = ft_itoa(n);
 
-	str = ft_itoa(n);
 	if (!str)
 		printf("ft_itoa(%d) -> NULL (malloc échoué)\n", n);
 	else

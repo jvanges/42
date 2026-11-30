@@ -17,9 +17,8 @@ t_list	*sort_list(t_list *lst, int (*cmp)(int, int))
 {
 	t_list	*node;
 	int		tmp;
-	int		swapped;
+	int		swapped = 1;
 
-	swapped = 1;
 	while (swapped)
 	{
 		swapped = 0;

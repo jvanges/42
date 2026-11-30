@@ -9,9 +9,8 @@
 /* Simple parcours de la liste en comptant les maillons. */
 int	ft_list_size(t_list *begin_list)
 {
-	int	count;
+	int	count = 0;
 
-	count = 0;
 	while (begin_list)
 	{
 		count++;

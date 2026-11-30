@@ -13,9 +13,8 @@
 */
 static void	search_and_replace(char *str, char search, char replace)
 {
-	int	i;
+	int	i = 0;
 
-	i = 0;
 	while (str[i] != '\0')
 	{
 		if (str[i] == search)

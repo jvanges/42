@@ -14,10 +14,9 @@
 */
 void	print_bits(unsigned char octet)
 {
-	int				i;
+	int				i = 8;
 	unsigned char	bit;
 
-	i = 8;
 	while (i > 0)
 	{
 		i--;

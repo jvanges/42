@@ -13,11 +13,10 @@
 */
 static void	put_nbr(int n)
 {
-	char	c;
+	char	c = (n % 10) + '0';
 
 	if (n > 9)
 		put_nbr(n / 10);
-	c = (n % 10) + '0';
 	write(1, &c, 1);
 }
 
@@ -27,9 +26,8 @@ static void	put_nbr(int n)
 */
 int	main(void)
 {
-	int	i;
+	int	i = 1;
 
-	i = 1;
 	while (i <= 100)
 	{
 		if (i % 15 == 0)

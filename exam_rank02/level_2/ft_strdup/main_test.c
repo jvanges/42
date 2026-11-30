@@ -7,11 +7,10 @@ char	*ft_strdup(char *src);
 
 int	main(void)
 {
-	char	*d1;
+	char	*d1 = ft_strdup("Hello, 42!");
 	char	*d2;
 
 	printf("=== ft_strdup ===\n");
-	d1 = ft_strdup("Hello, 42!");
 	printf("dup(\"Hello, 42!\") = \"%s\" (%s)\n", d1,
 		strcmp(d1, "Hello, 42!") == 0 ? "OK" : "KO");
 	d2 = ft_strdup("");

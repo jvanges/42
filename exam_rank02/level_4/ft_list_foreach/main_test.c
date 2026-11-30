@@ -13,9 +13,8 @@ static void	print_data(void *data)
 
 static void	upper_data(void *data)
 {
-	char	*s;
+	char	*s = (char *)data;
 
-	s = (char *)data;
 	while (*s)
 	{
 		if (*s >= 'a' && *s <= 'z')
@@ -26,9 +25,8 @@ static void	upper_data(void *data)
 
 static t_list	*new_node(void *data)
 {
-	t_list	*node;
+	t_list	*node = malloc(sizeof(t_list));
 
-	node = malloc(sizeof(t_list));
 	node->data = data;
 	node->next = NULL;
 	return (node);

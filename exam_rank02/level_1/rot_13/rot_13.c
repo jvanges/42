@@ -16,9 +16,8 @@
 static void	rot_13(char *str)
 {
 	char	c;
-	int		i;
+	int		i = 0;
 
-	i = 0;
 	while (str[i] != '\0')
 	{
 		if (str[i] >= 'a' && str[i] <= 'z')

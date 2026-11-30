@@ -13,9 +13,8 @@
 */
 static int	is_first_occurrence(char *s, char c, int pos)
 {
-	int	i;
+	int	i = 0;
 
-	i = 0;
 	while (i < pos)
 	{
 		if (s[i] == c)
@@ -32,12 +31,11 @@ static int	is_first_occurrence(char *s, char c, int pos)
 */
 int	main(int argc, char **argv)
 {
-	int	i;
+	int	i = 0;
 	int	j;
 
 	if (argc == 3)
 	{
-		i = 0;
 		while (argv[1][i])
 		{
 			j = 0;

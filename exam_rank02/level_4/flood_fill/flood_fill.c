@@ -31,8 +31,7 @@ static void	fill_zone(char **tab, t_point size, t_point cur, char target)
 */
 void	flood_fill(char **tab, t_point size, t_point begin)
 {
-	char	target;
+	char	target = tab[begin.y][begin.x];
 
-	target = tab[begin.y][begin.x];
 	fill_zone(tab, size, begin, target);
 }

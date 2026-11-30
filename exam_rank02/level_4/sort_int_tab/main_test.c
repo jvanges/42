@@ -6,10 +6,9 @@ void	sort_int_tab(int *tab, unsigned int size);
 
 static void	print_tab(int *tab, unsigned int size)
 {
-	unsigned int	i;
+	unsigned int	i = 0;
 
 	printf("[");
-	i = 0;
 	while (i < size)
 	{
 		printf("%d", tab[i]);

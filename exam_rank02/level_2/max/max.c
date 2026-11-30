@@ -12,13 +12,11 @@
 */
 int	max(int *tab, unsigned int len)
 {
-	int				result;
-	unsigned int	i;
+	int				result = tab[0];
+	unsigned int	i = 1;
 
 	if (len == 0)
 		return (0);
-	result = tab[0];
-	i = 1;
 	while (i < len)
 	{
 		if (tab[i] > result)

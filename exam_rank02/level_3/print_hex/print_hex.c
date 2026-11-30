@@ -10,9 +10,8 @@
 ** en premier). */
 static void	ft_puthex(unsigned int n)
 {
-	char	*base;
+	char	*base = "0123456789abcdef";
 
-	base = "0123456789abcdef";
 	if (n >= 16)
 		ft_puthex(n / 16);
 	write(1, &base[n % 16], 1);
@@ -21,9 +20,8 @@ static void	ft_puthex(unsigned int n)
 /* Conversion simple : le sujet garantit un nombre positif ou nul. */
 static int	ft_atoi(char *str)
 {
-	int	n;
+	int	n = 0;
 
-	n = 0;
 	while (*str >= '0' && *str <= '9')
 		n = n * 10 + (*str++ - '0');
 	return (n);

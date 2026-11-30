@@ -13,9 +13,8 @@ int	main(void)
 {
 	char	dst1[64];
 	char	dst2[64];
-	char	*ret;
+	char	*ret = ft_strcpy(dst1, "Hello, 42!");
 
-	ret = ft_strcpy(dst1, "Hello, 42!");
 	strcpy(dst2, "Hello, 42!");
 	printf("cas normal    : %s\n",
 		(!strcmp(dst1, dst2) && ret == dst1) ? "OK" : "KO");

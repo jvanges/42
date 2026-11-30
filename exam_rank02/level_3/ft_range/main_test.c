@@ -6,18 +6,15 @@ int	*ft_range(int start, int end);
 
 static void	print_range(int start, int end)
 {
-	int	*tab;
-	int	size;
-	int	i;
+	int	*tab = ft_range(start, end);
+	int	size = (end >= start) ? end - start + 1 : start - end + 1;
+	int	i = 0;
 
-	tab = ft_range(start, end);
-	size = (end >= start) ? end - start + 1 : start - end + 1;
 	if (!tab)
 	{
 		printf("NULL\n");
 		return ;
 	}
-	i = 0;
 	while (i < size)
 		printf("%d ", tab[i++]);
 	printf("\n");

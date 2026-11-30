@@ -28,17 +28,15 @@ static void	print_word(char *str, int start, int end)
 
 int	main(int argc, char **argv)
 {
-	int	i;
+	int	i = 0;
 	int	end;
-	int	first;
+	int	first = 1;
 
 	if (argc == 2)
 	{
-		i = 0;
 		while (argv[1][i])
 			i++;
 		i--;
-		first = 1;
 		while (i >= 0)
 		{
 			while (i >= 0 && is_space(argv[1][i]))
