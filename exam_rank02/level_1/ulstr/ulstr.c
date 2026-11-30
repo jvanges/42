@@ -9,24 +9,23 @@
 
 /*
 ** Inversion de casse : on affiche dans un caractère temporaire pour
-** ne pas modifier la chaîne d'origine. La différence 'a' - 'A' vaut 32,
-** mais l'expression 'c + ('a' - 'A')' reste plus lisible.
+** ne pas modifier la chaîne d'origine. On ajoute ou retranche 32,
+** la différence ASCII entre une minuscule et sa majuscule.
 */
 static void	ulstr(char *str)
 {
 	char	c;
-	int		i = 0;
 
-	while (str[i])
+	while (*str)
 	{
-		if (str[i] >= 'a' && str[i] <= 'z')
-			c = str[i] - ('a' - 'A');
-		else if (str[i] >= 'A' && str[i] <= 'Z')
-			c = str[i] + ('a' - 'A');
+		if (*str >= 'a' && *str <= 'z')
+			c = *str - 32;
+		else if (*str >= 'A' && *str <= 'Z')
+			c = *str + 32;
 		else
-			c = str[i];
+			c = *str;
 		write(1, &c, 1);
-		i++;
+		str++;
 	}
 }
 
