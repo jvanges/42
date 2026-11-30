@@ -15,19 +15,15 @@
 */
 int	main(int argc, char **argv)
 {
-	char	c;
-
 	if (argc == 2)
 	{
-		while (*argv[1])
+		while (argv[1][0])
 		{
-			c = *argv[1];
-			if (c >= 'a' && c <= 'z')
-				c = 'z' - (c - 'a');
-			else if (c >= 'A' && c <= 'Z')
-				c = 'Z' - (c - 'A');
-			write(1, &c, 1);
-			argv[1]++;
+			if (argv[1][0] >= 'a' && argv[1][0] <= 'z')
+				argv[1][0] = 'z' - (argv[1][0] - 'a');
+			else if (argv[1][0] >= 'A' && argv[1][0] <= 'Z')
+				argv[1][0] = 'Z' - (argv[1][0] - 'A');
+			write(1, argv[1]++, 1);
 		}
 	}
 	write(1, "\n", 1);

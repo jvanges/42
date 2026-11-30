@@ -14,20 +14,16 @@
 */
 int	main(int argc, char **argv)
 {
-	char	c;
-
 	if (argc == 2)
 	{
-		while (*argv[1])
+		while (argv[1][0])
 		{
-			c = *argv[1];
-			if (c >= 'A' && c <= 'Z')
+			if (argv[1][0] >= 'A' && argv[1][0] <= 'Z')
 			{
 				write(1, "_", 1);
-				c = c + 32;
+				argv[1][0] += 32;
 			}
-			write(1, &c, 1);
-			argv[1]++;
+			write(1, argv[1]++, 1);
 		}
 	}
 	write(1, "\n", 1);
