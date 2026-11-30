@@ -13,27 +13,33 @@
 ** seconde : tout caractère jamais vu est écrit et marqué. L'ordre
 ** d'affichage est donc celui de la ligne de commande, comme demandé.
 */
-static void	print_unique(char *str, char *seen)
-{
-	while (*str)
-	{
-		if (!seen[(unsigned char)*str])
-		{
-			seen[(unsigned char)*str] = 1;
-			write(1, str, 1);
-		}
-		str++;
-	}
-}
-
 int	main(int argc, char **argv)
 {
 	char	seen[256] = {0};
+	int		i;
 
 	if (argc == 3)
 	{
-		print_unique(argv[1], seen);
-		print_unique(argv[2], seen);
+		i = 0;
+		while (argv[1][i])
+		{
+			if (!seen[(unsigned char)argv[1][i]])
+			{
+				seen[(unsigned char)argv[1][i]] = 1;
+				write(1, &argv[1][i], 1);
+			}
+			i++;
+		}
+		i = 0;
+		while (argv[2][i])
+		{
+			if (!seen[(unsigned char)argv[2][i]])
+			{
+				seen[(unsigned char)argv[2][i]] = 1;
+				write(1, &argv[2][i], 1);
+			}
+			i++;
+		}
 	}
 	write(1, "\n", 1);
 	return (0);
