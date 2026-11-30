@@ -1,35 +1,21 @@
-/*
-** snake_to_camel.c
-** Auteur : jvan-ges
-** Convertit une chaîne snake_case en lowerCamelCase (programme).
-*/
-
 #include <unistd.h>
 
-/*
-** Le '_' est le séparateur de mots : on ne l'affiche pas, mais il indique
-** que la lettre suivante doit passer en majuscule (-32 dans la table
-** ASCII). Un drapeau "capitalize" retarde la décision : quand on rencontre
-** une lettre après un '_', on l'écrit en majuscule et on retire le drapeau.
-*/
 int	main(int argc, char **argv)
 {
-	int		cap = 0;
-	char	c;
+	int	uppercase = 0;
 
 	if (argc == 2)
 	{
-		while (*argv[1])
+		while (argv[1][0])
 		{
-			c = *argv[1];
-			if (c == '_')
-				cap = 1;
+			if (argv[1][0] == '_')
+				uppercase = 1;
 			else
 			{
-				if (cap && c >= 'a' && c <= 'z')
-					c = c - 32;
-				cap = 0;
-				write(1, &c, 1);
+				if (uppercase && argv[1][0] >= 'a' && argv[1][0] <= 'z')
+					argv[1][0] -= 32;
+				uppercase = 0;
+				write(1, argv[1], 1);
 			}
 			argv[1]++;
 		}
