@@ -8,29 +8,30 @@
 
 /*
 ** s1 est cachée dans s2 si on retrouve chaque caractère de s1 dans s2,
-** dans le même ordre. On avance dans s2 jusqu'à trouver le caractère
-** courant de s1 ; si on atteint la fin de s2, c'est perdu.
+** dans le même ordre. Les indices i et j avancent sur les deux chaînes.
+** Le programme affiche 0 si le nombre d'arguments est incorrect, puis un
+** retour à la ligne dans tous les cas.
 */
 int	main(int argc, char **argv)
 {
-	char	*s1;
-	char	*s2;
+	int	i = 0;
+	int	j = 0;
 
 	if (argc == 3)
 	{
-		s1 = argv[1];
-		s2 = argv[2];
-		while (*s1 && *s2)
+		while (argv[1][i] && argv[2][j])
 		{
-			if (*s1 == *s2)
-				s1++;
-			s2++;
+			if (argv[1][i] == argv[2][j])
+				i++;
+			j++;
 		}
-		if (*s1 == '\0')
+		if (argv[1][i] == '\0')
 			write(1, "1", 1);
 		else
 			write(1, "0", 1);
 	}
+	else
+		write(1, "0", 1);
 	write(1, "\n", 1);
 	return (0);
 }
