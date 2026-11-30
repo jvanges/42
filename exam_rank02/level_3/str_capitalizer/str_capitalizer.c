@@ -13,10 +13,8 @@
 */
 void	str_cap(char *str)
 {
-	int		i;
+	int		i = 0;
 	char	c;
-
-	i = 0;
 	while (str[i])
 	{
 		c = str[i];
@@ -33,9 +31,7 @@ void	str_cap(char *str)
 /* Chaque argument est suivi d'un retour à la ligne, même sans paramètre. */
 int	main(int argc, char **argv)
 {
-	int	i;
-
-	i = 1;
+	int	i = 1;
 	while (i < argc)
 	{
 		str_cap(argv[i]);

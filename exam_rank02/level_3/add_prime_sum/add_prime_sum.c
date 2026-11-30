@@ -9,9 +9,8 @@
 /* Affiche un long en décimal avec write (la somme peut dépasser un int). */
 void	ft_putnbr_long(long n)
 {
-	char	c;
+	char	c = n % 10 + '0';
 
-	c = n % 10 + '0';
 	if (n >= 10)
 		ft_putnbr_long(n / 10);
 	write(1, &c, 1);
@@ -23,9 +22,8 @@ void	ft_putnbr_long(long n)
 */
 int	is_prime(int n)
 {
-	int	i;
+	int	i = 2;
 
-	i = 2;
 	if (n < 2)
 		return (0);
 	while (i * i <= n)
@@ -44,16 +42,13 @@ int	is_prime(int n)
 */
 int	main(int argc, char **argv)
 {
-	int		n;
-	int		i;
-	int		j;
-	long	sum;
+	int		n = 0;
+	int		i = 2;
+	int		j = 0;
+	long	sum = 0;
 
-	sum = 0;
 	if (argc == 2)
 	{
-		n = 0;
-		j = 0;
 		while (argv[1][j] >= '0' && argv[1][j] <= '9')
 		{
 			n = n * 10 + argv[1][j] - '0';
@@ -61,7 +56,6 @@ int	main(int argc, char **argv)
 		}
 		if (argv[1][j] == '\0')
 		{
-			i = 2;
 			while (i <= n)
 			{
 				if (is_prime(i))

@@ -11,12 +11,9 @@
 */
 int	ft_atoi_base(const char *str, int str_base)
 {
-	int	sign;
-	int	result;
+	int	sign = 1;
+	int	result = 0;
 	int	value;
-
-	sign = 1;
-	result = 0;
 	if (str_base < 2 || str_base > 16)
 		return (0);
 	if (*str == '-')

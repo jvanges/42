@@ -9,11 +9,10 @@
 /* Affiche un entier via write, les chiffres de poids fort en premier. */
 void	ft_putnbr(int n)
 {
-	char	c;
+	char	c = n % 10 + '0';
 
 	if (n >= 10)
 		ft_putnbr(n / 10);
-	c = n % 10 + '0';
 	write(1, &c, 1);
 }
 
@@ -24,15 +23,13 @@ void	ft_putnbr(int n)
 */
 int	main(int argc, char **argv)
 {
-	int	n;
-	int	i;
+	int	n = 0;
+	int	i = 1;
 
 	if (argc == 2)
 	{
-		n = 0;
 		while (*argv[1] >= '0' && *argv[1] <= '9')
 			n = n * 10 + (*argv[1]++ - '0');
-		i = 1;
 		while (i <= 9)
 		{
 			ft_putnbr(i);

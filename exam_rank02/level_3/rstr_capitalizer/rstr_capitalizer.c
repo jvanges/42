@@ -32,9 +32,7 @@ void	rstr_cap(char *str)
 /* Chaque argument est suivi d'un retour à la ligne, même sans paramètre. */
 int	main(int argc, char **argv)
 {
-	int	i;
-
-	i = 1;
+	int	i = 1;
 	while (i < argc)
 	{
 		rstr_cap(argv[i]);

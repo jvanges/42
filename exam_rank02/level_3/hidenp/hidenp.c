@@ -9,8 +9,8 @@
 /*
 ** s1 est cachée dans s2 si on retrouve chaque caractère de s1 dans s2,
 ** dans le même ordre. Les indices i et j avancent sur les deux chaînes.
-** Le programme affiche 0 si le nombre d'arguments est incorrect, puis un
-** retour à la ligne dans tous les cas.
+** Si le nombre d'arguments est incorrect, seul un retour à la ligne est
+** affiché.
 */
 int	main(int argc, char **argv)
 {
@@ -30,8 +30,6 @@ int	main(int argc, char **argv)
 		else
 			write(1, "0", 1);
 	}
-	else
-		write(1, "0", 1);
 	write(1, "\n", 1);
 	return (0);
 }

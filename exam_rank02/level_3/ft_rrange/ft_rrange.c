@@ -13,17 +13,15 @@
 int	*ft_rrange(int start, int end)
 {
 	int	*tab;
-	int	size;
-	int	i;
+	int	size = end - start;
+	int	i = 0;
 
-	size = end - start;
 	if (size < 0)
 		size = -size;
 	size++;
 	tab = malloc(sizeof(int) * size);
 	if (!tab)
 		return (NULL);
-	i = 0;
 	while (i < size)
 	{
 		tab[i] = end;

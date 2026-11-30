@@ -12,9 +12,7 @@
 */
 void	ft_puthex(unsigned int n)
 {
-	char	*base;
-
-	base = "0123456789abcdef";
+	char	*base = "0123456789abcdef";
 	if (n >= 16)
 		ft_puthex(n / 16);
 	write(1, &base[n % 16], 1);
@@ -26,11 +24,10 @@ void	ft_puthex(unsigned int n)
 */
 int	main(int argc, char **argv)
 {
-	unsigned int	n;
+	unsigned int	n = 0;
 
 	if (argc == 2)
 	{
-		n = 0;
 		while (*argv[1] >= '0' && *argv[1] <= '9')
 			n = n * 10 + (*argv[1]++ - '0');
 		ft_puthex(n);

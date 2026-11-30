@@ -13,13 +13,11 @@
 */
 int	main(int argc, char **argv)
 {
-	int	i;
-	int	first;
+	int	i = 0;
+	int	first = 1;
 
-	first = 1;
 	if (argc == 2)
 	{
-		i = 0;
 		while (argv[1][i])
 		{
 			if (argv[1][i] != ' ' && argv[1][i] != '\t')
