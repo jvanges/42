@@ -20,12 +20,10 @@ size_t	ft_strcspn(const char *s, const char *reject)
 	while (s[i])
 	{
 		j = 0;
-		while (reject[j])
-		{
-			if (s[i] == reject[j])
-				return (i);
+		while (reject[j] && s[i] != reject[j])
 			j++;
-		}
+		if (reject[j])
+			return (i);
 		i++;
 	}
 	return (i);

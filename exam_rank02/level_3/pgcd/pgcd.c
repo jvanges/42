@@ -28,9 +28,8 @@ int	main(int argc, char **argv)
 			b = a % b;
 			a = tmp;
 		}
-		printf("%d\n", a);
+		printf("%d", a);
 	}
-	else
-		printf("\n");
+	printf("\n");
 	return (0);
 }

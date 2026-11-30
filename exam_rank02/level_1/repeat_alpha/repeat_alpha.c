@@ -12,11 +12,8 @@
 */
 static void	put_nchar(char c, int n)
 {
-	while (n > 0)
-	{
+	while (n-- > 0)
 		write(1, &c, 1);
-		n--;
-	}
 }
 
 /*

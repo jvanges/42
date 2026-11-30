@@ -16,10 +16,7 @@ static void	first_word(char *str)
 	while (*str == ' ' || *str == '\t')
 		str++;
 	while (*str && *str != ' ' && *str != '\t')
-	{
-		write(1, str, 1);
-		str++;
-	}
+		write(1, str++, 1);
 }
 
 int	main(int argc, char **argv)

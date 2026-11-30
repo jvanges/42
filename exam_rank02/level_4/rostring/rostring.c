@@ -29,10 +29,7 @@ static int	print_rest(char *str, int i)
 		if (printed)
 			write(1, " ", 1);
 		while (str[i] && !is_space(str[i]))
-		{
-			write(1, &str[i], 1);
-			i++;
-		}
+			write(1, str + i++, 1);
 		printed = 1;
 	}
 	return (printed);
