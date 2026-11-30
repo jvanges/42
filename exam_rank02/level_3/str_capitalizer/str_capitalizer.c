@@ -6,49 +6,43 @@
 
 #include <unistd.h>
 
-static int	is_space(char c)
-{
-	return (c == ' ' || c == '\t');
-}
-
-static char	to_lower(char c)
-{
-	if (c >= 'A' && c <= 'Z')
-		return (c + 32);
-	return (c);
-}
-
 /*
-** On affiche tout en minuscules, sauf le caractère qui suit un
-** espace/tab (ou le début de la chaîne) : s'il est une lettre minuscule,
-** on l'affiche en majuscule.
+** Chaque majuscule est d'abord convertie en minuscule. Au début de la chaîne
+** ou après un espace/une tabulation, une lettre minuscule est convertie en
+** majuscule. Les autres caractères restent inchangés.
 */
-static void	str_cap(char *str)
+void	str_cap(char *str)
 {
+	int		i;
 	char	c;
-	int		i = 0;
 
+	i = 0;
 	while (str[i])
 	{
-		c = to_lower(str[i]);
-		if ((i == 0 || is_space(str[i - 1])) && c >= 'a' && c <= 'z')
+		c = str[i];
+		if (c >= 'A' && c <= 'Z')
+			c += 32;
+		if ((i == 0 || str[i - 1] == ' ' || str[i - 1] == '\t')
+			&& c >= 'a' && c <= 'z')
 			c -= 32;
 		write(1, &c, 1);
 		i++;
 	}
 }
 
+/* Chaque argument est suivi d'un retour à la ligne, même sans paramètre. */
 int	main(int argc, char **argv)
 {
-	int	i = 1;
+	int	i;
 
+	i = 1;
 	while (i < argc)
 	{
 		str_cap(argv[i]);
 		write(1, "\n", 1);
 		i++;
 	}
-	if (argc <= 1)
+	if (argc == 1)
 		write(1, "\n", 1);
 	return (0);
 }
