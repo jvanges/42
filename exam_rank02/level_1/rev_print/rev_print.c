@@ -17,8 +17,11 @@ static void	rev_print(char *str)
 
 	while (str[i])
 		i++;
-	while (i--)
+	while (i > 0)
+	{
+		i--;
 		write(1, &str[i], 1);
+	}
 }
 
 int	main(int argc, char **argv)
