@@ -13,23 +13,25 @@
 ** cinq opérateurs autorisés et on applique l'opération correspondante.
 ** Le sujet garantit des entrées valides, donc pas de validation à faire.
 */
+static int	calculate(int a, char op, int b)
+{
+	if (op == '+')
+		return (a + b);
+	if (op == '-')
+		return (a - b);
+	if (op == '*')
+		return (a * b);
+	if (op == '/')
+		return (a / b);
+	if (op == '%')
+		return (a % b);
+	return (0);
+}
+
 int	main(int argc, char **argv)
 {
 	if (argc == 4)
-	{
-		int a = atoi(argv[1]);
-		int b = atoi(argv[3]);
-		if (argv[2][0] == '+')
-			printf("%d", a + b);
-		else if (argv[2][0] == '-')
-			printf("%d", a - b);
-		else if (argv[2][0] == '*')
-			printf("%d", a * b);
-		else if (argv[2][0] == '/')
-			printf("%d", a / b);
-		else if (argv[2][0] == '%')
-			printf("%d", a % b);
-	}
+		printf("%d", calculate(atoi(argv[1]), argv[2][0], atoi(argv[3])));
 	printf("\n");
 	return (0);
 }
