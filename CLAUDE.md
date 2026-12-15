@@ -12,8 +12,8 @@ Il n'y a **aucun build à la racine** : toujours `cd` dans le sous-projet.
 ## Arborescence
 
 - `milestone_0/` : `libft/` et `piscine_reloaded/`
-- `milestone_1/` : `ft_printf/`, `get_next_line/`, `push_swap_bonus/` et
-  `push_swap/` — ce dernier contient `push_swap_mandatory/`,
+- `milestone_1/` : `ft_printf/`, `get_next_line/` et `push_swap/` — ce dernier
+  contient `push_swap_bonus/`, `push_swap_mandatory/`,
   `push_swap_mandatory_linked_list/` et `push_swap_rust/`
 - `milestone_2/` : les autres projets du cursus, dont `exam_rank02/`
 - `rushes/libunit/` : projet de rush, séparé des milestones
@@ -35,8 +35,9 @@ Il n'y a **aucun build à la racine** : toujours `cd` dans le sous-projet.
 
 - `milestone_2/exam_rank02/` — `make` (compile les 57 exercices), `make test`
   (exécute les harness `main_test.c` des exercices-fonctions), `make clean`.
-- `milestone_0/libft/`, `milestone_1/ft_printf/`, `milestone_1/push_swap_bonus/`
-  — `make` / `make bonus` / `make clean` / `make fclean` / `make re`.
+- `milestone_0/libft/`, `milestone_1/ft_printf/`,
+  `milestone_1/push_swap/push_swap_bonus/` — `make` / `make bonus` /
+  `make clean` / `make fclean` / `make re`.
 
 ## exam_rank02 — structure
 
