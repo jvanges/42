@@ -14,23 +14,28 @@
 ** les caractères entre ces deux bornes. Si la chaîne ne contient que
 ** des espaces/tabs, les bornes se croisent et rien n'est écrit.
 */
-int	main(int argc, char **argv)
+static void	print_last_word(char *str)
 {
 	int	i = 0;
 	int	end;
 
-	if (argc == 2)
-	{
-		while (argv[1][i])
-			i++;
+	while (str[i])
+		i++;
+	i--;
+	while (i >= 0 && (str[i] == ' ' || str[i] == '\t'))
 		i--;
-		while (i >= 0 && (argv[1][i] == ' ' || argv[1][i] == '\t'))
-			i--;
-		end = i;
-		while (i >= 0 && argv[1][i] != ' ' && argv[1][i] != '\t')
-			i--;
-		write(1, argv[1] + i + 1, end - i);
-	}
+	end = i;
+	while (i >= 0 && str[i] != ' ' && str[i] != '\t')
+		i--;
+	i++;
+	while (i <= end)
+		write(1, &str[i++], 1);
+}
+
+int	main(int argc, char **argv)
+{
+	if (argc == 2)
+		print_last_word(argv[1]);
 	write(1, "\n", 1);
 	return (0);
 }
