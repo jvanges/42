@@ -14,17 +14,19 @@
 */
 size_t	ft_strcspn(const char *s, const char *reject)
 {
-	size_t	i = 0;
-	size_t	j;
+	size_t	s_index = 0;
+	size_t	reject_index;
 
-	while (s[i])
+	while (s[s_index])
 	{
-		j = 0;
-		while (reject[j] && s[i] != reject[j])
-			j++;
-		if (reject[j])
-			return (i);
-		i++;
+		reject_index = 0;
+		while (reject[reject_index])
+		{
+			if (s[s_index] == reject[reject_index])
+				return (s_index);
+			reject_index++;
+		}
+		s_index++;
 	}
-	return (i);
+	return (s_index);
 }
