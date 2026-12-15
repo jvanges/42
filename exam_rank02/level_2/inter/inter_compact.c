@@ -1,35 +1,40 @@
+/*
+** inter_compact.c
+** Auteur : jvan-ges
+** Affiche, sans doublons et dans l'ordre de la 1re chaîne, les caractères
+** présents dans les deux chaînes passées en argument.
+*/
+
 #include <unistd.h>
 
-int	main(int ac, char **av)
+/*
+** Pour chaque caractère de la première chaîne, on vérifie d'abord qu'il ne
+** s'agit pas d'un doublon en comparant les pointeurs s2 et s1. On recherche
+** ensuite le caractère dans la seconde chaîne et on l'affiche s'il existe.
+** Le programme se termine toujours par un retour à la ligne.
+*/
+int	main(int argc, char **argv)
 {
-	int	i = 0;
-	int	j;
-	int	deja_vu;
-	int	trouve;
+	char	*s1;
+	char	*s2;
 
-	if (ac == 3)
+	if (argc == 3)
 	{
-		while (av[1][i])
+		s1 = argv[1];
+		while (*s1)
 		{
-			deja_vu = 0;
-			j = 0;
-			while (j < i)
+			s2 = argv[1];
+			while (s2 < s1 && *s2 != *s1)
+				s2++;
+			if (s2 == s1)
 			{
-				if (av[1][j] == av[1][i])
-					deja_vu = 1;
-				j++;
+				s2 = argv[2];
+				while (*s2 && *s2 != *s1)
+					s2++;
+				if (*s2)
+					write(1, s1, 1);
 			}
-			trouve = 0;
-			j = 0;
-			while (av[2][j])
-			{
-				if (av[2][j] == av[1][i])
-					trouve = 1;
-				j++;
-			}
-			if (!deja_vu && trouve)
-				write(1, &av[1][i], 1);
-			i++;
+			s1++;
 		}
 	}
 	write(1, "\n", 1);
