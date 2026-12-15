@@ -16,7 +16,7 @@ void	inter(char *a, char *b)
 	while (a[i])
 	{
 		c = a[i];
-		if (tab[c])
+		if (tab[c] != 0)
 		{
 			write(1, &a[i], 1);
 			tab[c] = 0;
