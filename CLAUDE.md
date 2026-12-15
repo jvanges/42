@@ -11,7 +11,7 @@ Il n'y a **aucun build à la racine** : toujours `cd` dans le sous-projet.
 
 ## Arborescence
 
-- `milestone_0/libft/`
+- `milestone_0/` : `libft/` et `piscine_reloaded/`
 - `milestone_1/` : `ft_printf/`, `get_next_line/` et `push_swap/` — ce dernier
   contient aussi `push_swap_mandatory/`, `push_swap_mandatory_linked_list/`
   et `push_swap_rust/`
