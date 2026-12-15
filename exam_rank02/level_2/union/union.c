@@ -8,39 +8,41 @@
 #include <unistd.h>
 
 /*
-** Un tableau de 256 drapeaux (un par valeur d'octet possible) mémorise
-** les caractères déjà affichés. On balaye la première chaîne puis la
-** seconde : tout caractère jamais vu est écrit et marqué. L'ordre
-** d'affichage est donc celui de la ligne de commande, comme demandé.
+** Un tableau de 256 drapeaux mémorise les caractères déjà affichés.
+** On balaye la première chaîne puis la seconde : tout caractère jamais vu
+** est écrit et marqué. Le tableau est partagé entre les deux parcours,
+** ce qui supprime aussi les doublons présents dans les deux chaînes.
 */
-int	main(int argc, char **argv)
+void	ft_union(char *s1, char *s2)
 {
-	char	seen[256] = {0};
-	int		i;
+	int	vu[256] = {0};
+	int	i = 0;
 
-	if (argc == 3)
+	while (s1[i])
 	{
-		i = 0;
-		while (argv[1][i])
+		if (vu[(unsigned char)s1[i]] == 0)
 		{
-			if (!seen[(unsigned char)argv[1][i]])
-			{
-				seen[(unsigned char)argv[1][i]] = 1;
-				write(1, &argv[1][i], 1);
-			}
-			i++;
+			vu[(unsigned char)s1[i]] = 1;
+			write(1, &s1[i], 1);
 		}
-		i = 0;
-		while (argv[2][i])
-		{
-			if (!seen[(unsigned char)argv[2][i]])
-			{
-				seen[(unsigned char)argv[2][i]] = 1;
-				write(1, &argv[2][i], 1);
-			}
-			i++;
-		}
+		i++;
 	}
+	i = 0;
+	while (s2[i])
+	{
+		if (vu[(unsigned char)s2[i]] == 0)
+		{
+			vu[(unsigned char)s2[i]] = 1;
+			write(1, &s2[i], 1);
+		}
+		i++;
+	}
+}
+
+int	main(int ac, char **av)
+{
+	if (ac == 3)
+		ft_union(av[1], av[2]);
 	write(1, "\n", 1);
 	return (0);
 }
