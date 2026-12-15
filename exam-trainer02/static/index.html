@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>42 exam_trainer — Exam Rank 02</title>
+<link rel="stylesheet" href="/vendor/codemirror.min.css">
+<link rel="stylesheet" href="/vendor/theme-monokai.min.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<aside id="sidebar">
+  <h1>exam_trainer</h1>
+  <div id="exam-box">
+    <button id="btn-exam">🎲 Mode examen</button>
+    <div id="exam-status" hidden></div>
+  </div>
+  <nav id="levels"></nav>
+</aside>
+<main>
+  <header id="topbar">
+    <span id="crumb">Choisis un exercice</span>
+    <span id="kind-badge"></span>
+    <button id="btn-check" disabled>▶ Compiler &amp; tester</button>
+    <button id="btn-solution" disabled>👁 Solution</button>
+  </header>
+  <section id="content">
+    <article id="subject-pane"><p class="placeholder">Sélectionne un exercice dans la barre latérale.</p></article>
+    <section id="editor-pane">
+      <textarea id="code"></textarea>
+      <div id="results"></div>
+    </section>
+  </section>
+</main>
+<script src="/vendor/codemirror.min.js"></script>
+<script src="/vendor/mode-clike.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
