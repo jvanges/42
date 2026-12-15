@@ -14,17 +14,21 @@
 */
 size_t	ft_strspn(const char *s, const char *accept)
 {
-	size_t	i = 0;
-	size_t	j;
+	size_t	s_index = 0;
+	size_t	accept_index;
 
-	while (s[i])
+	while (s[s_index])
 	{
-		j = 0;
-		while (accept[j] && s[i] != accept[j])
-			j++;
-		if (!accept[j])
-			return (i);
-		i++;
+		accept_index = 0;
+		while (accept[accept_index])
+		{
+			if (s[s_index] == accept[accept_index])
+				break ;
+			accept_index++;
+		}
+		if (!accept[accept_index])
+			return (s_index);
+		s_index++;
 	}
-	return (i);
+	return (s_index);
 }
