@@ -7,31 +7,30 @@
 #include <unistd.h>
 
 /*
-** Le '_' est le séparateur de mots : on ne l'affiche pas, mais il indique
-** que la lettre suivante doit passer en majuscule (-32 dans la table ASCII).
-** Le drapeau uppercase retarde la conversion jusqu'au prochain caractère ;
-** celui-ci est ensuite affiché et le drapeau est remis à zéro.
+** Quand un '_' est rencontré, on avance directement sur la lettre suivante,
+** on la passe en majuscule (-32 dans la table ASCII), puis on l'affiche.
+** Les autres caractères sont recopiés tels quels. La chaîne snake_case est
+** supposée valide : chaque '_' est donc suivi par une lettre minuscule.
 */
+static void	snake_to_camel(char *str)
+{
+	while (*str)
+	{
+		if (*str == '_')
+		{
+			str++;
+			if (*str >= 'a' && *str <= 'z')
+				*str -= 32;
+		}
+		write(1, str, 1);
+		str++;
+	}
+}
+
 int	main(int argc, char **argv)
 {
-	int	uppercase = 0;
-
 	if (argc == 2)
-	{
-		while (argv[1][0])
-		{
-			if (argv[1][0] == '_')
-				uppercase = 1;
-			else
-			{
-				if (uppercase && argv[1][0] >= 'a' && argv[1][0] <= 'z')
-					argv[1][0] -= 32;
-				uppercase = 0;
-				write(1, argv[1], 1);
-			}
-			argv[1]++;
-		}
-	}
+		snake_to_camel(argv[1]);
 	write(1, "\n", 1);
 	return (0);
 }
