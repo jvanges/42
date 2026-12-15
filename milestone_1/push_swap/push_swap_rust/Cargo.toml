@@ -1,0 +1,27 @@
+[package]
+name = "push_swap_rust"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Push_swap en Rust : quatre stratégies de tri et checker"
+license = "UNLICENSED"
+publish = false
+
+[lib]
+name = "push_swap"
+path = "src/lib.rs"
+
+[[bin]]
+name = "push_swap"
+path = "src/bin/push_swap.rs"
+
+[[bin]]
+name = "checker"
+path = "src/bin/checker.rs"
+
+[dependencies]
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
