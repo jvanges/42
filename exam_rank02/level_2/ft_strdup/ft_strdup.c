@@ -1,32 +1,17 @@
-/*
-** ft_strdup.c
-** Auteur : jvan-ges
-** Reproduit strdup (man strdup) : duplique une chaîne avec malloc.
-*/
-
 #include <stdlib.h>
 
-/*
-** On mesure la longueur de src, on alloue len + 1 octets (place pour le
-** '\0'), puis on recopie la chaîne caractère par caractère en terminant
-** par le '\0'. Le pointeur retourné devra être libéré par l'appelant.
-*/
 char	*ft_strdup(char *src)
 {
 	char	*dup;
-	int		len = 0;
-	int		i = 0;
+	size_t	len = 0;
+	size_t	i = 0;
 
 	while (src[len])
 		len++;
 	dup = malloc(len + 1);
 	if (!dup)
 		return (NULL);
-	while (i < len)
-	{
-		dup[i] = src[i];
+	while ((dup[i] = src[i]))
 		i++;
-	}
-	dup[i] = '\0';
 	return (dup);
 }
