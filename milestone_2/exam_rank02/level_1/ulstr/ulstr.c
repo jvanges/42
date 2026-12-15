@@ -8,23 +8,23 @@
 #include <unistd.h>
 
 /*
-** Inversion de casse : on écrit directement dans chaque branche de
-** condition. Pour une lettre, on construit le caractère converti à la
-** volée (c + 32 ou c - 32, la différence ASCII entre minuscule et
-** majuscule) et on passe son adresse à write via un tableau temporaire
-** d'un octet, ou, plus simplement ici, via une variable locale à portée
-** minimale. Les autres caractères sont écrits tels quels.
+** Inversion de casse : on affiche dans un caractère temporaire pour
+** ne pas modifier la chaîne d'origine. On ajoute ou retranche 32,
+** la différence ASCII entre une minuscule et sa majuscule.
 */
 static void	ulstr(char *str)
 {
+	char	c;
+
 	while (*str)
 	{
 		if (*str >= 'a' && *str <= 'z')
-			write(1, &(char){*str - 32}, 1);
+			c = *str - 32;
 		else if (*str >= 'A' && *str <= 'Z')
-			write(1, &(char){*str + 32}, 1);
+			c = *str + 32;
 		else
-			write(1, str, 1);
+			c = *str;
+		write(1, &c, 1);
 		str++;
 	}
 }
