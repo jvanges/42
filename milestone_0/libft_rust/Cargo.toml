@@ -1,0 +1,12 @@
+[package]
+name = "libft_rust"
+version = "0.1.0"
+edition = "2021"
+description = "Réimplémentation sûre et documentée en français de la libft de 42"
+license = "MIT"
+
+[lib]
+name = "libft_rust"
+path = "src/lib.rs"
+
+[dependencies]
