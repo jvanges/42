@@ -1,0 +1,15 @@
+## Sujet
+
+```
+Nom de l'exercice : ft_strspn
+Fichiers attendus : ft_strspn.c
+Fonctions autorisées : None
+---------------------------------------------------------------
+
+Reproduis exactement le comportement de la fonction strspn
+(man strspn).
+
+Le prototype de la fonction doit être le suivant :
+
+size_t	ft_strspn(const char *s, const char *accept);
+```

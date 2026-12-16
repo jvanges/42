@@ -1,0 +1,17 @@
+## Sujet
+
+```BASH
+Nom de l'exercice : ft_atoi
+Fichiers attendus : ft_atoi.c
+Fonctions autorisées : None
+--------------------------------------------------------------------------------
+
+Écris une fonction qui convertit la chaîne de caractères passée en argument str en un entier (de type int)
+et renvoie cet entier.
+
+Elle fonctionne de manière très similaire à la fonction standard atoi(const char *str), voir le man.
+
+Ta fonction doit être déclarée comme suit :
+
+int	ft_atoi(const char *str);
+```

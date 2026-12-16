@@ -1,0 +1,15 @@
+## Sujet
+
+```BASH
+Nom de l'exercice : ft_strcspn
+Fichiers attendus : ft_strcspn.c
+Fonctions autorisées : None
+---------------------------------------------------------------
+
+Reproduis exactement le comportement de la fonction strcspn
+(man strcspn).
+
+Le prototype de la fonction doit être le suivant :
+
+size_t	ft_strcspn(const char *s, const char *reject);
+```
