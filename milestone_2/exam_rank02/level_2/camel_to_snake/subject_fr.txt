@@ -1,0 +1,25 @@
+## Sujet
+
+```BASH
+Nom de l'exercice : camel_to_snake
+Fichiers attendus : camel_to_snake.c
+Fonctions autorisées : malloc, realloc, write
+--------------------------------------------------------------------------------
+
+Écris un programme qui prend une unique chaîne de caractères au format lowerCamelCase
+et la convertit en une chaîne de caractères au format snake_case.
+
+Une chaîne lowerCamelCase est une chaîne où chaque mot commence par une majuscule,
+sauf le premier.
+
+Une chaîne snake_case est une chaîne où chaque mot est en minuscules, séparé des autres par
+un caractère de soulignement "_".
+
+Exemples :
+$>./camel_to_snake "hereIsACamelCaseWord"
+here_is_a_camel_case_word
+$>./camel_to_snake "helloWorld" | cat -e
+hello_world$
+$>./camel_to_snake | cat -e
+$
+```

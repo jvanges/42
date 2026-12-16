@@ -1,0 +1,32 @@
+## Sujet
+
+```BASH
+Nom de l'exercice : do_op
+Fichiers attendus : *.c, *.h
+Fonctions autorisées : atoi, printf, write
+--------------------------------------------------------------------------------
+
+Écris un programme qui prend trois chaînes de caractères :
+- La première et la troisième sont des représentations d'entiers signés en base 10
+  qui tiennent dans un int.
+- La deuxième est un opérateur arithmétique choisi parmi : + - * / %
+
+Le programme doit afficher le résultat de l'opération arithmétique demandée,
+suivi d'un retour à la ligne. Si le nombre de paramètres n'est pas égal à 3, le programme
+affiche simplement un retour à la ligne.
+
+Tu peux supposer que les chaînes ne comportent aucune erreur ni caractère superflu. Les nombres
+négatifs, en entrée comme en sortie, auront un et un seul '-' initial. Le
+résultat de l'opération tient dans un int.
+
+Exemples :
+
+$> ./do_op "123" "*" 456 | cat -e
+56088$
+$> ./do_op "9828" "/" 234 | cat -e
+42$
+$> ./do_op "1" "+" "-43" | cat -e
+-42$
+$> ./do_op | cat -e
+$
+```

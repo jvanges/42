@@ -1,0 +1,19 @@
+## Sujet
+
+```BASH
+Nom de l'exercice : ft_split
+Fichiers attendus : ft_split.c
+Fonctions autorisées : malloc
+--------------------------------------------------------------------------------
+
+Écrivez une fonction qui prend une chaîne de caractères, la découpe en mots et
+les renvoie sous la forme d'un tableau de chaînes terminé par NULL.
+
+Un « mot » est défini comme une partie d'une chaîne délimitée soit par des
+espaces, des tabulations ou des retours à la ligne, soit par le début ou la fin
+de la chaîne.
+
+Votre fonction doit être déclarée ainsi :
+
+char    **ft_split(char *str);
+```
