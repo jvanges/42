@@ -14,7 +14,7 @@
 ** de la source, si i a atteint la fin du mot, toutes ses lettres ont
 ** été trouvées dans l'ordre : on peut l'afficher.
 */
-static void	print_wdmatch(char *word, char *source)
+static void	wdmatch(char *word, char *source)
 {
 	int	i = 0;
 	int	j = 0;
@@ -32,7 +32,7 @@ static void	print_wdmatch(char *word, char *source)
 int	main(int argc, char **argv)
 {
 	if (argc == 3)
-		print_wdmatch(argv[1], argv[2]);
+		wdmatch(argv[1], argv[2]);
 	write(1, "\n", 1);
 	return (0);
 }
