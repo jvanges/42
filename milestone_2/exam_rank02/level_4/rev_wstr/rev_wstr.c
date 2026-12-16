@@ -12,37 +12,39 @@
 ** la fin du mot, on recule jusqu'à son début, puis on l'écrit. Un espace
 ** sépare les mots (seulement s'il reste un mot après).
 */
-static int	is_space(char c)
+static void	rev_wstr(char *str)
 {
-	return (c == ' ' || c == '\t');
+	int	i = 0;
+	int	end;
+	int	start;
+	int	len;
+	int	first = 1;
+
+	while (str[i])
+		i++;
+	i--;
+	while (i >= 0)
+	{
+		while (i >= 0 && (str[i] == ' ' || str[i] == '\t'))
+			i--;
+		if (i < 0)
+			break ;
+		end = i;
+		while (i >= 0 && str[i] != ' ' && str[i] != '\t')
+			i--;
+		start = i + 1;
+		len = end - start + 1;
+		if (!first)
+			write(1, " ", 1);
+		write(1, str + start, len);
+		first = 0;
+	}
 }
 
 int	main(int argc, char **argv)
 {
-	int	i = 0;
-	int	end;
-	int	first = 1;
-
 	if (argc == 2)
-	{
-		while (argv[1][i])
-			i++;
-		i--;
-		while (i >= 0)
-		{
-			while (i >= 0 && is_space(argv[1][i]))
-				i--;
-			if (i < 0)
-				break ;
-			end = i;
-			while (i >= 0 && !is_space(argv[1][i]))
-				i--;
-			if (!first)
-				write(1, " ", 1);
-			write(1, argv[1] + i + 1, end - i);
-			first = 0;
-		}
-	}
+		rev_wstr(argv[1]);
 	write(1, "\n", 1);
 	return (0);
 }
