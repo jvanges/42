@@ -1,0 +1,24 @@
+## Sujet
+
+```BASH
+Nom de l'exercice : ft_atoi_base
+Fichiers attendus : ft_atoi_base.c
+Fonctions autorisées : None
+--------------------------------------------------------------------------------
+
+Écrivez une fonction qui convertit l'argument chaîne str (base N <= 16)
+en un entier (base 10) et le renvoie.
+
+Les caractères reconnus en entrée sont : 0123456789abcdef
+Ils doivent bien sûr être limités en fonction de la base demandée. Par
+exemple, la base 4 reconnaît "0123" et la base 16 reconnaît "0123456789abcdef".
+
+Les lettres majuscules doivent également être reconnues : "12fdb3" est identique à "12FDB3".
+
+Les signes moins ('-') ne sont interprétés que s'ils constituent le premier caractère de la
+chaîne.
+
+Votre fonction doit être déclarée comme suit :
+
+int	ft_atoi_base(const char *str, int str_base);
+```

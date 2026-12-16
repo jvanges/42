@@ -1,0 +1,16 @@
+## Sujet
+
+```BASH
+Nom de l'exercice : ft_itoa
+Fichiers attendus : ft_itoa.c
+Fonctions autorisées : malloc
+--------------------------------------------------------------------------------
+
+Écrivez une fonction qui prend un int et le convertit en une chaîne terminée
+par un caractère nul.
+La fonction renvoie le résultat dans un tableau de char que vous devez allouer.
+
+Votre fonction doit être déclarée ainsi :
+
+char	*ft_itoa(int nbr);
+```

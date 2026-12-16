@@ -1,0 +1,17 @@
+## Sujet
+
+```BASH
+Nom de l'exercice : print_bits
+Fichiers attendus : print_bits.c
+Fonctions autorisées : write
+--------------------------------------------------------------------------------
+
+Écris une fonction qui prend un octet et l'affiche en binaire SANS RETOUR À LA LIGNE
+À LA FIN.
+
+Ta fonction doit être déclarée comme suit :
+
+void	print_bits(unsigned char octet);
+
+Exemple : si tu passes 2 à print_bits, elle affichera "00000010"
+```
