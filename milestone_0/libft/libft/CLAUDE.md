@@ -22,9 +22,9 @@ Pas de règle `bonus` (inutile avec le sujet v19.3).
 ## Tests et vérification
 
 - **Norminette** : installée dans `~/.venvs/norminette` sur le VPS → `~/.venvs/norminette/bin/norminette`. Doit retourner 0 erreur (le code est normé, même si la Norme n'est pas le focus ici).
-- **libftTester (Tripouille)** : cloné dans `/tmp/libftTester` (temporaire, à re-cloner si absent) avec deux patches : `LIBFT_PATH = /home/john/42/milestone_0/libft` et `clang++` → `g++`. Lancer `make m` depuis ce dossier : compile chaque test avec valgrind intégré (`MOK`/`OK` = tout passe ; le test `ft_lstdelone` n'affiche rien par design, il ne vérifie que les fuites).
+- **libftTester (Tripouille)** : cloné dans `/tmp/libftTester` (temporaire, à re-cloner si absent) avec deux patches : `LIBFT_PATH = /home/john/42/milestone_0/libft/libft` et `clang++` → `g++`. Lancer `make m` depuis ce dossier : compile chaque test avec valgrind intégré (`MOK`/`OK` = tout passe ; le test `ft_lstdelone` n'affiche rien par design, il ne vérifie que les fuites).
   - Test individuel : `make <fonction>` sans le préfixe `ft_` (ex. `make calloc`, `make lstmap`).
-- **Test manuel rapide** : compiler un petit main contre l'archive, depuis la racine du repo : `cc -Wall -Wextra -Werror main.c -L. -lft -o demo && ./demo`. Mettre le `main.c` de test dans `/tmp` pour ne pas polluer le repo, et ajuster les chemins (`-I/home/john/42/milestone_0/libft -L/home/john/42/milestone_0/libft`).
+- **Test manuel rapide** : compiler un petit main contre l'archive, depuis la racine du repo : `cc -Wall -Wextra -Werror main.c -L. -lft -o demo && ./demo`. Mettre le `main.c` de test dans `/tmp` pour ne pas polluer le repo, et ajuster les chemins (`-I/home/john/42/milestone_0/libft/libft -L/home/john/42/milestone_0/libft/libft`).
 - **Sujet** : `libft.pdf` à la racine = sujet v19.3, référence canonique en cas de doute sur un prototype ou comportement.
 
 ## Architecture
