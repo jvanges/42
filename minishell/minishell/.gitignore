@@ -1,0 +1,7 @@
+minishell
+*.o
+*.d
+libft/libft.a
+.valgrindrc
+tests/*.out
+tests/*.log
