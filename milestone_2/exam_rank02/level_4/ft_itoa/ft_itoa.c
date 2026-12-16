@@ -7,16 +7,14 @@
 #include <stdlib.h>
 
 /*
-** Compte le nombre de caractères nécessaires : signe '-' compris si
-** négatif, et au moins un chiffre (cas du zéro).
+** Compte les chiffres en divisant n par 10. La valeur initiale de len
+** réserve une place pour le signe moins ou pour le chiffre zéro.
 */
 static int	nb_len(long n)
 {
-	int	len = 1 + (n < 0);
+	int	len = (n <= 0);
 
-	if (n < 0)
-		n = -n;
-	while (n > 9)
+	while (n != 0)
 	{
 		n /= 10;
 		len++;
@@ -25,14 +23,14 @@ static int	nb_len(long n)
 }
 
 /*
-** On passe par un long pour pouvoir prendre la valeur absolue de INT_MIN
-** (-(-2147483648) déborde d'un int). Puis on remplit la chaîne de droite
-** à gauche : chiffres puis signe éventuel.
+** Le long permet de prendre la valeur absolue de INT_MIN sans débordement.
+** La chaîne est remplie de droite à gauche, chaque étape étant séparée.
 */
 char	*ft_itoa(int nbr)
 {
 	long	n = nbr;
 	int		len = nb_len(n);
+	int		digit;
 	char	*str = malloc(len + 1);
 
 	if (!str)
@@ -43,10 +41,14 @@ char	*ft_itoa(int nbr)
 		str[0] = '-';
 		n = -n;
 	}
-	do
+	if (n == 0)
+		str[0] = '0';
+	while (n > 0)
 	{
-		str[--len] = (n % 10) + '0';
+		digit = n % 10;
+		len--;
+		str[len] = digit + '0';
 		n /= 10;
-	} while (n > 0);
+	}
 	return (str);
 }
