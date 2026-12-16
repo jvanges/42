@@ -23,7 +23,7 @@ static int	ft_print_digits(unsigned int n)
 	int	count;
 
 	count = 0;
-	if (n >= 10)
+	if (n > 9)
 		count += ft_print_digits(n / 10);
 	count += ft_print_char(n % 10 + '0');
 	return (count);
