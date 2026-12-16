@@ -1,0 +1,17 @@
+## Sujet
+
+```BASH
+Nom de l'exercice : ft_strrev
+Fichiers attendus : ft_strrev.c
+Fonctions autorisées :
+--------------------------------------------------------------------------------
+
+Écris une fonction qui inverse une chaîne de caractères (sur place).
+
+Elle doit renvoyer son paramètre.
+
+Ta fonction doit être déclarée comme suit :
+
+char    *ft_strrev(char *str);
+
+```

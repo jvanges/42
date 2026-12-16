@@ -1,0 +1,36 @@
+## Sujet
+
+```BASH
+Nom de l'exercice : sort_list
+Fichiers attendus : sort_list.c
+Fonctions autorisées :
+--------------------------------------------------------------------------------
+
+Écrivez les fonctions suivantes :
+
+t_list	*sort_list(t_list* lst, int (*cmp)(int, int));
+
+Cette fonction doit trier la liste passée en paramètre, en utilisant le pointeur
+de fonction cmp pour choisir l'ordre à appliquer, et renvoyer un pointeur vers
+le premier élément de la liste triée.
+
+Les doublons doivent être conservés.
+
+Les entrées seront toujours cohérentes.
+
+Vous devez utiliser le type t_list décrit dans le fichier list.h
+qui vous est fourni. Vous devez inclure ce fichier
+(#include "list.h"), mais vous ne devez pas le rendre. Nous utiliserons le nôtre
+pour compiler votre exercice.
+
+Les fonctions passées comme cmp renverront toujours une valeur différente de
+0 si a et b sont dans le bon ordre, et 0 sinon.
+
+Par exemple, la fonction suivante utilisée comme cmp triera la liste
+dans l'ordre croissant :
+
+int ascending(int a, int b)
+{
+	return (a <= b);
+}
+```
