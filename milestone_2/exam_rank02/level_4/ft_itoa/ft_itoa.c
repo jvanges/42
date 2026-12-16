@@ -16,7 +16,7 @@ static int	nb_len(long n)
 
 	if (n < 0)
 		n = -n;
-	while (n >= 10)
+	while (n > 9)
 	{
 		n /= 10;
 		len++;

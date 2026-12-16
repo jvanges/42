@@ -16,7 +16,7 @@ static void	put_long_fd(long n, int fd)
 {
 	char	c;
 
-	if (n >= 10)
+	if (n > 9)
 		put_long_fd(n / 10, fd);
 	c = '0' + (n % 10);
 	write(fd, &c, 1);

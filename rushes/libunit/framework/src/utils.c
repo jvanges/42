@@ -29,7 +29,7 @@ void	lu_putnbr(int n)
 {
 	char	c;
 
-	if (n >= 10)
+	if (n > 9)
 		lu_putnbr(n / 10);
 	c = '0' + (n % 10);
 	write(1, &c, 1);
