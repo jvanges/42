@@ -1,0 +1,22 @@
+[package]
+name = "minishell_rust"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.88"
+description = "Minishell en Rust : interpréteur de commandes interactif inspiré de Bash"
+license = "UNLICENSED"
+publish = false
+
+[[bin]]
+name = "minishell"
+path = "src/main.rs"
+
+[dependencies]
+libc = "0.2"
+rustyline = "15"
+tempfile = "3"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
