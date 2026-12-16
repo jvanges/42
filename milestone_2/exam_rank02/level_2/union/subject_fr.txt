@@ -1,0 +1,31 @@
+## Sujet
+
+```BASH
+Nom de l'exercice : union
+Fichiers attendus : union.c
+Fonctions autorisées : write
+--------------------------------------------------------------------------------
+
+Écris un programme qui prend deux chaînes de caractères et affiche, sans doublons, les
+caractères qui apparaissent dans au moins une des deux chaînes.
+
+L'affichage suivra l'ordre d'apparition des caractères dans la ligne de commande et
+sera suivi d'un \n.
+
+Si le nombre d'arguments n'est pas égal à 2, le programme affiche \n.
+
+Exemple :
+
+$>./union zpadinton "paqefwtdjetyiytjneytjoeyjnejeyj" | cat -e
+zpadintoqefwjy$
+$>./union ddf6vewg64f gtwthgdwthdwfteewhrtag6h4ffdhsd | cat -e
+df6vewg4thras$
+$>./union "rien" "cette phrase ne cache rien" | cat -e
+rienct phas$
+$>./union | cat -e
+$
+$>
+$>./union "rien" | cat -e
+$
+$>
+```

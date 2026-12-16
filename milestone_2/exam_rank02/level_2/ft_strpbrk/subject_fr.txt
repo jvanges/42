@@ -1,0 +1,15 @@
+## Sujet
+
+```BASH
+Nom de l'exercice : ft_strpbrk
+Fichiers attendus : ft_strpbrk.c
+Fonctions autorisées : None
+---------------------------------------------------------------
+
+Reproduis exactement le comportement de la fonction strpbrk
+(man strpbrk).
+
+Le prototype de la fonction doit être le suivant :
+
+char	*ft_strpbrk(const char *s1, const char *s2);
+```

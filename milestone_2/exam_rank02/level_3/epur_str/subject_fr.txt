@@ -1,0 +1,30 @@
+## Sujet
+
+```BASH
+Nom de l'exercice : epur_str
+Fichiers attendus : epur_str.c
+Fonctions autorisées : write
+--------------------------------------------------------------------------------
+
+Écrivez un programme qui prend une chaîne et affiche cette chaîne avec exactement une
+espace entre les mots, sans espaces ni tabulations au début ou à la fin,
+suivie d'un \n.
+
+Un « mot » est défini comme une partie d'une chaîne délimitée soit par des espaces/tabulations, soit
+par le début/la fin de la chaîne.
+
+Si le nombre d'arguments n'est pas 1, ou s'il n'y a aucun mot à afficher, le
+programme affiche \n.
+
+Exemple :
+
+$> ./epur_str "See? It's easy to print the same thing" | cat -e
+See? It's easy to print the same thing$
+$> ./epur_str " this        time it      will     be    more complex  . " | cat -e
+this time it will be more complex .$
+$> ./epur_str "No S*** Sherlock..." "nAw S*** ShErLaWQ..." | cat -e
+$
+$> ./epur_str "" | cat -e
+$
+$>
+```
