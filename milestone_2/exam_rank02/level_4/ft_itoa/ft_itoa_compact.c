@@ -12,24 +12,18 @@ char	*ft_itoa(int nbr)
 	int		len = (nbr <= 0);
 	char	*str;
 
-	while (nbr != 0)
-	{
-		len++;
+	while (nbr && ++len)
 		nbr /= 10;
-	}
 	if (!(str = malloc(len + 1)))
 		return (NULL);
 	str[len] = '\0';
-	str[0] = '0';
 	if (n < 0)
 	{
 		str[0] = '-';
 		n = -n;
 	}
-	while (n > 0)
-	{
+	do
 		str[--len] = n % 10 + '0';
-		n /= 10;
-	}
+	while ((n /= 10));
 	return (str);
 }
