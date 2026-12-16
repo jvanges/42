@@ -8,28 +8,26 @@
 #include <stdlib.h>
 
 /*
-** PGCD par l'algorithme d'Euclide : on remplace le plus grand nombre par
-** le reste de la division jusqu'à un reste nul ; le dernier reste non nul
-** est le PGCD.
+** Algorithme d'Euclide : a prend l'ancienne valeur de b, puis b devient
+** le reste de la division. Quand b est nul, a contient le PGCD.
 */
-int	main(int argc, char **argv)
+static int	ft_pgcd(int a, int b)
 {
-	int	a;
-	int	b;
 	int	tmp;
 
-	if (argc == 3)
+	while (b != 0)
 	{
-		a = atoi(argv[1]);
-		b = atoi(argv[2]);
-		while (b != 0)
-		{
-			tmp = b;
-			b = a % b;
-			a = tmp;
-		}
-		printf("%d", a);
+		tmp = b;
+		b = a % b;
+		a = tmp;
 	}
+	return (a);
+}
+
+int	main(int argc, char **argv)
+{
+	if (argc == 3)
+		printf("%d", ft_pgcd(atoi(argv[1]), atoi(argv[2])));
 	printf("\n");
 	return (0);
 }
