@@ -15,7 +15,7 @@ static void	write_nb(int fd, int n)
 {
 	char	c;
 
-	if (n >= 10)
+	if (n > 9)
 		write_nb(fd, n / 10);
 	c = '0' + (n % 10);
 	write(fd, &c, 1);

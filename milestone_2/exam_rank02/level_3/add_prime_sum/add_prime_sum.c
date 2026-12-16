@@ -11,7 +11,7 @@ void	ft_putnbr_long(long n)
 {
 	char	c = n % 10 + '0';
 
-	if (n >= 10)
+	if (n > 9)
 		ft_putnbr_long(n / 10);
 	write(1, &c, 1);
 }
