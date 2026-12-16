@@ -1,0 +1,12 @@
+[package]
+name = "get_next_line_rust"
+version = "0.1.0"
+edition = "2021"
+description = "Expérimentation Rust autour du projet Get Next Line de 42"
+license = "MIT"
+
+[lib]
+name = "get_next_line_rust"
+path = "src/lib.rs"
+
+[dependencies]
