@@ -1,0 +1,31 @@
+## Sujet
+
+```BASH
+Nom de l'exercice : alpha_mirror
+Fichiers attendus : alpha_mirror.c
+Fonctions autorisées : write
+--------------------------------------------------------------------------------
+
+Écris un programme nommé alpha_mirror qui prend une chaîne de caractères et affiche cette chaîne
+après avoir remplacé chaque caractère alphabétique par le caractère alphabétique opposé,
+suivie d'un retour à la ligne.
+
+'a' devient 'z', 'Z' devient 'A'
+'d' devient 'w', 'M' devient 'N'
+
+et ainsi de suite.
+
+La casse n'est pas modifiée.
+
+Si le nombre d'arguments n'est pas égal à 1, affiche uniquement un retour à la ligne.
+
+Exemples :
+
+$>./alpha_mirror "abc"
+zyx
+$>./alpha_mirror "My horse is Amazing." | cat -e
+Nb slihv rh Znzarmt.$
+$>./alpha_mirror | cat -e
+$
+$>
+```

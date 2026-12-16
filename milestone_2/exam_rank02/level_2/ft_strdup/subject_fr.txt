@@ -1,0 +1,14 @@
+## Sujet
+
+```BASH
+Nom de l'exercice : ft_strdup
+Fichiers attendus : ft_strdup.c
+Fonctions autorisées : malloc
+--------------------------------------------------------------------------------
+
+Reproduis le comportement de la fonction strdup (man strdup).
+
+Ta fonction doit être déclarée comme suit :
+
+char    *ft_strdup(char *src);
+```

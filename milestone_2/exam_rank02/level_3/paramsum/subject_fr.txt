@@ -1,0 +1,23 @@
+## Sujet
+
+```BASH
+Nom de l'exercice : paramsum
+Fichiers attendus : paramsum.c
+Fonctions autorisées : write
+--------------------------------------------------------------------------------
+
+Écrivez un programme qui affiche le nombre d'arguments qui lui sont passés, suivi d'un
+retour à la ligne.
+
+S'il n'y a aucun argument, affichez simplement un 0 suivi d'un retour à la ligne.
+
+Exemple :
+
+$>./paramsum 1 2 3 5 7 24
+6
+$>./paramsum 6 12 24 | cat -e
+3$
+$>./paramsum | cat -e
+0$
+$>
+```
