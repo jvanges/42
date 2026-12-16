@@ -1,0 +1,42 @@
+## Sujet
+
+```BASH
+Nom de l'exercice : tab_mult
+Fichiers attendus : tab_mult.c
+Fonctions autorisées : write
+--------------------------------------------------------------------------------
+
+Écrivez un programme qui affiche la table de multiplication d'un nombre.
+
+Le paramètre sera toujours un nombre strictement positif pouvant être contenu dans un int,
+et ce nombre multiplié par 9 pourra également être contenu dans un int.
+
+S'il n'y a aucun paramètre, le programme affiche \n.
+
+Exemples :
+
+$>./tab_mult 9
+1 x 9 = 9
+2 x 9 = 18
+3 x 9 = 27
+4 x 9 = 36
+5 x 9 = 45
+6 x 9 = 54
+7 x 9 = 63
+8 x 9 = 72
+9 x 9 = 81
+$>./tab_mult 19
+1 x 19 = 19
+2 x 19 = 38
+3 x 19 = 57
+4 x 19 = 76
+5 x 19 = 95
+6 x 19 = 114
+7 x 19 = 133
+8 x 19 = 152
+9 x 19 = 171
+$>
+$>./tab_mult | cat -e
+$
+$>
+```
