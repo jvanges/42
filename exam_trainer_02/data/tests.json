@@ -1,0 +1,829 @@
+{
+ "prog": {
+  "level_1": {
+   "first_word": [
+    {
+     "args": [
+      "FOR PONY"
+     ],
+     "expected": "FOR\n"
+    },
+    {
+     "args": [
+      "this        ...    is sparta, then again, maybe    not"
+     ],
+     "expected": "this\n"
+    },
+    {
+     "args": [
+      "   "
+     ],
+     "expected": "\n"
+    },
+    {
+     "args": [
+      "a",
+      "b"
+     ],
+     "expected": "\n"
+    },
+    {
+     "args": [
+      "  lorem,ipsum  "
+     ],
+     "expected": "lorem,ipsum\n"
+    }
+   ],
+   "fizzbuzz": [
+    {
+     "args": [],
+     "expected": "1\n2\nfizz\n4\nbuzz\nfizz\n7\n8\nfizz\nbuzz\n11\nfizz\n13\n14\nfizzbuzz\n16\n17\nfizz\n19\nbuzz\nfizz\n22\n23\nfizz\nbuzz\n26\nfizz\n28\n29\nfizzbuzz\n31\n32\nfizz\n34\nbuzz\nfizz\n37\n38\nfizz\nbuzz\n41\nfizz\n43\n44\nfizzbuzz\n46\n47\nfizz\n49\nbuzz\nfizz\n52\n53\nfizz\nbuzz\n56\nfizz\n58\n59\nfizzbuzz\n61\n62\nfizz\n64\nbuzz\nfizz\n67\n68\nfizz\nbuzz\n71\nfizz\n73\n74\nfizzbuzz\n76\n77\nfizz\n79\nbuzz\nfizz\n82\n83\nfizz\nbuzz\n86\nfizz\n88\n89\nfizzbuzz\n91\n92\nfizz\n94\nbuzz\nfizz\n97\n98\nfizz\nbuzz\n"
+    }
+   ],
+   "repeat_alpha": [
+    {
+     "args": [
+      "abc"
+     ],
+     "expected": "abbccc\n"
+    },
+    {
+     "args": [
+      "Alex."
+     ],
+     "expected": "Alllllllllllleeeeexxxxxxxxxxxxxxxxxxxxxxxx.\n"
+    },
+    {
+     "args": [
+      "abacadaba 42!"
+     ],
+     "expected": "abbacccaddddabba 42!\n"
+    },
+    {
+     "args": [],
+     "expected": "\n"
+    },
+    {
+     "args": [
+      ""
+     ],
+     "expected": "\n"
+    }
+   ],
+   "rev_print": [
+    {
+     "args": [
+      "zaz"
+     ],
+     "expected": "zaz\n"
+    },
+    {
+     "args": [
+      "dub0 a POIL"
+     ],
+     "expected": "LIOP a 0bud\n"
+    },
+    {
+     "args": [],
+     "expected": "\n"
+    }
+   ],
+   "rot_13": [
+    {
+     "args": [
+      "abc"
+     ],
+     "expected": "nop\n"
+    },
+    {
+     "args": [
+      "My horse is Amazing."
+     ],
+     "expected": "Zl ubefr vf Nznmvat.\n"
+    },
+    {
+     "args": [
+      "AkjhZ zLKIJz , 23y "
+     ],
+     "expected": "NxwuM mYXVWm , 23l \n"
+    },
+    {
+     "args": [],
+     "expected": "\n"
+    },
+    {
+     "args": [
+      ""
+     ],
+     "expected": "\n"
+    }
+   ],
+   "rotone": [
+    {
+     "args": [
+      "abc"
+     ],
+     "expected": "bcd\n"
+    },
+    {
+     "args": [
+      "Les stagiaires du staff ne sentent pas toujours tres bon."
+     ],
+     "expected": "Mft tubhjbjsft ev tubgg of tfoufou qbt upvkpvst usft cpo.\n"
+    },
+    {
+     "args": [
+      "AkjhZ zLKIJz , 23y "
+     ],
+     "expected": "BlkiA aMLJKa , 23z \n"
+    },
+    {
+     "args": [],
+     "expected": "\n"
+    },
+    {
+     "args": [
+      ""
+     ],
+     "expected": "\n"
+    }
+   ],
+   "search_and_replace": [
+    {
+     "args": [
+      "Papache est un sabre",
+      "a",
+      "o"
+     ],
+     "expected": "Popoche est un sobre\n"
+    },
+    {
+     "args": [
+      "zaz",
+      "art",
+      "zul"
+     ],
+     "expected": "\n"
+    },
+    {
+     "args": [
+      "zaz",
+      "r",
+      "u"
+     ],
+     "expected": "zaz\n"
+    },
+    {
+     "args": [
+      "jacob",
+      "a",
+      "b",
+      "c",
+      "e"
+     ],
+     "expected": "\n"
+    },
+    {
+     "args": [
+      "ZoZ eT Dovid oiME le METol.",
+      "o",
+      "a"
+     ],
+     "expected": "ZaZ eT David aiME le METal.\n"
+    },
+    {
+     "args": [
+      "wNcOre Un ExEmPle Pas Facilw a Ecrirw ",
+      "w",
+      "e"
+     ],
+     "expected": "eNcOre Un ExEmPle Pas Facile a Ecrire \n"
+    }
+   ],
+   "ulstr": [
+    {
+     "args": [
+      "L'eSPrit nE peUt plUs pRogResSer s'Il staGne et sI peRsIsTent VAnIte et auto-justification."
+     ],
+     "expected": "l'EspRIT Ne PEuT PLuS PrOGrESsER S'iL STAgNE ET Si PErSiStENT vaNiTE ET AUTO-JUSTIFICATION.\n"
+    },
+    {
+     "args": [
+      "S'enTOuRer dE sECreT eSt uN sIGnE De mAnQuE De coNNaiSSanCe.  "
+     ],
+     "expected": "s'ENtoUrER De SecREt EsT Un SigNe dE MaNqUe dE COnnAIssANcE.  \n"
+    },
+    {
+     "args": [
+      "3:21 Ba  tOut  moUn ki Ka di KE m'en Ka fe fot"
+     ],
+     "expected": "3:21 bA  ToUT  MOuN KI kA DI ke M'EN kA FE FOT\n"
+    },
+    {
+     "args": [],
+     "expected": "\n"
+    }
+   ]
+  },
+  "level_2": {
+   "alpha_mirror": [
+    {
+     "args": [
+      "abc"
+     ],
+     "expected": "zyx\n"
+    },
+    {
+     "args": [
+      "My horse is Amazing."
+     ],
+     "expected": "Nb slihv rh Znzarmt.\n"
+    },
+    {
+     "args": [],
+     "expected": "\n"
+    }
+   ],
+   "camel_to_snake": [
+    {
+     "args": [
+      "hereIsACamelCaseWord"
+     ],
+     "expected": "here_is_a_camel_case_word\n"
+    },
+    {
+     "args": [
+      "helloWorld"
+     ],
+     "expected": "hello_world\n"
+    },
+    {
+     "args": [],
+     "expected": "\n"
+    }
+   ],
+   "do_op": [
+    {
+     "args": [
+      "123",
+      "*",
+      "456"
+     ],
+     "expected": "56088\n"
+    },
+    {
+     "args": [
+      "9828",
+      "/",
+      "234"
+     ],
+     "expected": "42\n"
+    },
+    {
+     "args": [
+      "1",
+      "+",
+      "-43"
+     ],
+     "expected": "-42\n"
+    },
+    {
+     "args": [],
+     "expected": "\n"
+    }
+   ],
+   "inter": [
+    {
+     "args": [
+      "padinton",
+      "paqefwtdjetyiytjneytjoeyjnejeyj"
+     ],
+     "expected": "padinto\n"
+    },
+    {
+     "args": [
+      "ddf6vewg64f",
+      "gtwthgdwthdwfteewhrtag6h4ffdhsd"
+     ],
+     "expected": "df6ewg4\n"
+    },
+    {
+     "args": [
+      "rien",
+      "cette phrase ne cache rien"
+     ],
+     "expected": "rien\n"
+    },
+    {
+     "args": [],
+     "expected": "\n"
+    }
+   ],
+   "last_word": [
+    {
+     "args": [
+      "FOR PONY"
+     ],
+     "expected": "PONY\n"
+    },
+    {
+     "args": [
+      "this        ...       is sparta, then again, maybe    not"
+     ],
+     "expected": "not\n"
+    },
+    {
+     "args": [
+      "   "
+     ],
+     "expected": "\n"
+    },
+    {
+     "args": [
+      "a",
+      "b"
+     ],
+     "expected": "\n"
+    },
+    {
+     "args": [
+      "  lorem,ipsum  "
+     ],
+     "expected": "lorem,ipsum\n"
+    }
+   ],
+   "snake_to_camel": [
+    {
+     "args": [
+      "here_is_a_snake_case_word"
+     ],
+     "expected": "hereIsASnakeCaseWord\n"
+    },
+    {
+     "args": [
+      "hello_world"
+     ],
+     "expected": "helloWorld\n"
+    },
+    {
+     "args": [],
+     "expected": "\n"
+    }
+   ],
+   "union": [
+    {
+     "args": [
+      "zpadinton",
+      "paqefwtdjetyiytjneytjoeyjnejeyj"
+     ],
+     "expected": "zpadintoqefwjy\n"
+    },
+    {
+     "args": [
+      "ddf6vewg64f",
+      "gtwthgdwthdwfteewhrtag6h4ffdhsd"
+     ],
+     "expected": "df6vewg4thras\n"
+    },
+    {
+     "args": [
+      "rien",
+      "cette phrase ne cache rien"
+     ],
+     "expected": "rienct phas\n"
+    },
+    {
+     "args": [],
+     "expected": "\n"
+    },
+    {
+     "args": [
+      "rien"
+     ],
+     "expected": "\n"
+    }
+   ],
+   "wdmatch": [
+    {
+     "args": [
+      "faya",
+      "fgvvfdxcacpolhyghbreda"
+     ],
+     "expected": "faya\n"
+    },
+    {
+     "args": [
+      "faya",
+      "fgvvfdxcacpolhyghbred"
+     ],
+     "expected": "\n"
+    },
+    {
+     "args": [
+      "quarante deux",
+      "qfqfsudf arzgsayns tsregfdgs sjytdekuoixq "
+     ],
+     "expected": "quarante deux\n"
+    },
+    {
+     "args": [
+      "error",
+      "rrerrrfiiljdfxjyuifrrvcoojh"
+     ],
+     "expected": "\n"
+    },
+    {
+     "args": [],
+     "expected": "\n"
+    }
+   ]
+  },
+  "level_3": {
+   "add_prime_sum": [
+    {
+     "args": [
+      "5"
+     ],
+     "expected": "10\n"
+    },
+    {
+     "args": [
+      "7"
+     ],
+     "expected": "17\n"
+    },
+    {
+     "args": [],
+     "expected": "0\n"
+    }
+   ],
+   "epur_str": [
+    {
+     "args": [
+      "See? It's easy to print the same thing"
+     ],
+     "expected": "See? It's easy to print the same thing\n"
+    },
+    {
+     "args": [
+      " this        time it      will     be    more complex  . "
+     ],
+     "expected": "this time it will be more complex .\n"
+    },
+    {
+     "args": [
+      "No S*** Sherlock...",
+      "nAw S*** ShErLaWQ..."
+     ],
+     "expected": "\n"
+    },
+    {
+     "args": [
+      ""
+     ],
+     "expected": "\n"
+    }
+   ],
+   "expand_str": [
+    {
+     "args": [
+      "See? It's easy to print the same thing"
+     ],
+     "expected": "See?   It's   easy   to   print   the   same   thing\n"
+    },
+    {
+     "args": [
+      " this        time it      will     be    more complex  "
+     ],
+     "expected": "this   time   it   will   be   more   complex\n"
+    },
+    {
+     "args": [
+      "No S*** Sherlock...",
+      "nAw S*** ShErLaWQ..."
+     ],
+     "expected": "\n"
+    },
+    {
+     "args": [
+      ""
+     ],
+     "expected": "\n"
+    }
+   ],
+   "hidenp": [
+    {
+     "args": [
+      "fgex.;",
+      "tyf34gdgf;'ektufjhgdgex.;.;rtjynur6"
+     ],
+     "expected": "1\n"
+    },
+    {
+     "args": [
+      "abc",
+      "2altrb53c.sse"
+     ],
+     "expected": "1\n"
+    },
+    {
+     "args": [
+      "abc",
+      "btarc"
+     ],
+     "expected": "0\n"
+    },
+    {
+     "args": [],
+     "expected": "\n"
+    }
+   ],
+   "paramsum": [
+    {
+     "args": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "7",
+      "24"
+     ],
+     "expected": "6\n"
+    },
+    {
+     "args": [
+      "6",
+      "12",
+      "24"
+     ],
+     "expected": "3\n"
+    },
+    {
+     "args": [],
+     "expected": "0\n"
+    }
+   ],
+   "pgcd": [
+    {
+     "args": [
+      "42",
+      "10"
+     ],
+     "expected": "2\n"
+    },
+    {
+     "args": [
+      "42",
+      "12"
+     ],
+     "expected": "6\n"
+    },
+    {
+     "args": [
+      "14",
+      "77"
+     ],
+     "expected": "7\n"
+    },
+    {
+     "args": [
+      "17",
+      "3"
+     ],
+     "expected": "1\n"
+    },
+    {
+     "args": [],
+     "expected": "\n"
+    }
+   ],
+   "print_hex": [
+    {
+     "args": [
+      "10"
+     ],
+     "expected": "a\n"
+    },
+    {
+     "args": [
+      "255"
+     ],
+     "expected": "ff\n"
+    },
+    {
+     "args": [
+      "5156454"
+     ],
+     "expected": "4eae66\n"
+    },
+    {
+     "args": [],
+     "expected": "\n"
+    }
+   ],
+   "rstr_capitalizer": [
+    {
+     "args": [],
+     "expected": "\n"
+    },
+    {
+     "args": [
+      "a FiRSt LiTTlE TESt"
+     ],
+     "expected": "A firsT littlE tesT\n"
+    },
+    {
+     "args": [
+      "SecONd teST A LITtle BiT   Moar comPLEX",
+      "   But... This iS not THAT COMPLEX",
+      "     Okay, this is the last 1239809147801 but not    the least    t"
+     ],
+     "expected": "seconD tesT A littlE biT   moaR compleX\n   but... thiS iS noT thaT compleX\n     okay, thiS iS thE lasT 1239809147801 buT noT    thE leasT    T\n"
+    }
+   ],
+   "str_capitalizer": [
+    {
+     "args": [],
+     "expected": "\n"
+    },
+    {
+     "args": [
+      "a FiRSt LiTTlE TESt"
+     ],
+     "expected": "A First Little Test\n"
+    },
+    {
+     "args": [
+      "__SecONd teST A LITtle BiT   Moar comPLEX",
+      "   But... This iS not THAT COMPLEX",
+      "     Okay, this is the last 1239809147801 but not    the least    t"
+     ],
+     "expected": "__second Test A Little Bit   Moar Complex\n   But... This Is Not That Complex\n     Okay, This Is The Last 1239809147801 But Not    The Least    T\n"
+    }
+   ],
+   "tab_mult": [
+    {
+     "args": [
+      "9"
+     ],
+     "expected": "1 x 9 = 9\n2 x 9 = 18\n3 x 9 = 27\n4 x 9 = 36\n5 x 9 = 45\n6 x 9 = 54\n7 x 9 = 63\n8 x 9 = 72\n9 x 9 = 81\n"
+    },
+    {
+     "args": [
+      "19"
+     ],
+     "expected": "1 x 19 = 19\n2 x 19 = 38\n3 x 19 = 57\n4 x 19 = 76\n5 x 19 = 95\n6 x 19 = 114\n7 x 19 = 133\n8 x 19 = 152\n9 x 19 = 171\n"
+    },
+    {
+     "args": [],
+     "expected": "\n"
+    }
+   ]
+  },
+  "level_4": {
+   "fprime": [
+    {
+     "args": [
+      "225225"
+     ],
+     "expected": "3*3*5*5*7*11*13\n"
+    },
+    {
+     "args": [
+      "8333325"
+     ],
+     "expected": "3*3*5*5*7*11*13*37\n"
+    },
+    {
+     "args": [
+      "9539"
+     ],
+     "expected": "9539\n"
+    },
+    {
+     "args": [
+      "804577"
+     ],
+     "expected": "804577\n"
+    },
+    {
+     "args": [
+      "42"
+     ],
+     "expected": "2*3*7\n"
+    },
+    {
+     "args": [
+      "1"
+     ],
+     "expected": "1\n"
+    },
+    {
+     "args": [],
+     "expected": "\n"
+    },
+    {
+     "args": [
+      "42",
+      "21"
+     ],
+     "expected": "\n"
+    }
+   ],
+   "rev_wstr": [
+    {
+     "args": [
+      "You hate people! But I love gatherings. Isn't it ironic?"
+     ],
+     "expected": "ironic? it Isn't gatherings. love I But people! hate You\n"
+    },
+    {
+     "args": [
+      "abcdefghijklm"
+     ],
+     "expected": "abcdefghijklm\n"
+    },
+    {
+     "args": [
+      "Wingardium Leviosa"
+     ],
+     "expected": "Leviosa Wingardium\n"
+    },
+    {
+     "args": [],
+     "expected": "\n"
+    }
+   ],
+   "rostring": [
+    {
+     "args": [
+      "abc   "
+     ],
+     "expected": "abc\n"
+    },
+    {
+     "args": [
+      "Que la      lumiere soit et la lumiere fut"
+     ],
+     "expected": "la lumiere soit et la lumiere fut Que\n"
+    },
+    {
+     "args": [
+      "     AkjhZ zLKIJz , 23y"
+     ],
+     "expected": "zLKIJz , 23y AkjhZ\n"
+    },
+    {
+     "args": [
+      "first",
+      "2",
+      "11000000"
+     ],
+     "expected": "first\n"
+    },
+    {
+     "args": [],
+     "expected": "\n"
+    }
+   ]
+  }
+ },
+ "func": {
+  "level_1": {
+   "ft_putstr": "[attendu  ] Hello, 42! puis <FIN>\n[obtenu   ] Hello, 42! puis <FIN>\n[attendu  ] <FIN> (chaîne vide : rien ne s'affiche)\n[obtenu   ] <FIN>\n[attendu  ] espaces : a b c puis <FIN>\n[obtenu   ] espaces : a b c puis <FIN>\n",
+   "ft_strcpy": "cas normal    : OK\nchaîne vide   : OK\nespaces/tabs  : OK\nun caractère  : OK\n",
+   "ft_strlen": "strlen vide       : 0 (attendu 0)\nstrlen \"a\"        : 1 (attendu 1)\ntous les tests    : OK\n",
+   "ft_swap": "swap 42 / -7     : a=-7 b=42 (attendu a=-7 b=42) OK\nswap valeurs égales : a=5 b=5 (attendu 5 et 5) OK\nswap INT_MIN/MAX : a=2147483647 b=-2147483648 (attendu a=2147483647 b=-2147483648) OK\n"
+  },
+  "level_2": {
+   "ft_atoi": "=== ft_atoi vs atoi ===\n[42            ] ft=42 atoi=42 OK\n[-42           ] ft=-42 atoi=-42 OK\n[   123        ] ft=123 atoi=123 OK\n[\t\n\u000b\f\r 456     ] ft=456 atoi=456 OK\n[+789          ] ft=789 atoi=789 OK\n[  -0036       ] ft=-36 atoi=-36 OK\n[12abc         ] ft=12 atoi=12 OK\n[abc           ] ft=0 atoi=0 OK\n[0             ] ft=0 atoi=0 OK\n[2147483647    ] ft=2147483647 atoi=2147483647 OK\n[-2147483648   ] ft=-2147483648 atoi=-2147483648 OK\n[  +  5        ] ft=0 atoi=0 OK\n[-             ] ft=0 atoi=0 OK\n",
+   "ft_strcmp": "=== ft_strcmp (0 attendu : égal, sinon signe du premier écart) ===\n\"abc\" vs \"abc\"   -> 0\n\"\" vs \"\"         -> 0\n\"abc\" vs \"abd\"   -> -1\n\"abd\" vs \"abc\"   -> 1\n\"abc\" vs \"abcd\"  -> -100\n\"abcd\" vs \"abc\"  -> 100\n\"\\200\" vs \"a\"     -> 31\n",
+   "ft_strcspn": "=== ft_strcspn vs strcspn ===\n\"hello\" / \"l\"     : ft=2 libc=2\n\"hello\" / \"xyz\"   : ft=5 libc=5\n\"\" / \"abc\"         : ft=0 libc=0\n\"hello\" / \"\"      : ft=5 libc=5\n\"123a45\" / \"abc\"  : ft=3 libc=3\n\"hello\" / \"h\"     : ft=0 libc=0\n",
+   "ft_strdup": "=== ft_strdup ===\ndup(\"Hello, 42!\") = \"Hello, 42!\" (OK)\ndup(\"\") = \"\" (OK)\npointeurs différents : OK\n",
+   "ft_strpbrk": "=== ft_strpbrk vs strpbrk ===\n\"hello\"/\"l\"  : ft=\"llo\" libc=\"llo\"\n\"hello\"/\"xyz\": ft=(nil) libc=(nil)\n\"\"/\"abc\"      : ft=(nil) libc=(nil)\n\"hello\"/\"\"   : ft=(nil) libc=(nil)\n\"abc\"/\"cba\"   : ft=\"abc\" libc=\"abc\"\n",
+   "ft_strrev": "=== ft_strrev ===\nft_strrev(\"hello\") = \"olleh\" OK (retour == str : OK)\nft_strrev(\"\") = \"\" OK (retour == str : OK)\nft_strrev(\"a\") = \"a\" OK (retour == str : OK)\nft_strrev(\"ab\") = \"ba\" OK (retour == str : OK)\nft_strrev(\"abc\") = \"cba\" OK (retour == str : OK)\nft_strrev(\"42 exam\") = \"maxe 24\" OK (retour == str : OK)\n",
+   "ft_strspn": "=== ft_strspn vs strspn ===\n\"hello\"/\"hel\"   : ft=4 libc=4\n\"hello\"/\"xyz\"   : ft=0 libc=0\n\"\"/\"abc\"         : ft=0 libc=0\n\"hello\"/\"\"      : ft=0 libc=0\n\"aabbcc\"/\"ab\"   : ft=4 libc=4\n\"hello\"/\"helo\"  : ft=5 libc=5\n",
+   "is_power_of_2": "=== is_power_of_2 ===\nis_power_of_2(0) = 0 OK\nis_power_of_2(1) = 1 OK\nis_power_of_2(2) = 1 OK\nis_power_of_2(3) = 0 OK\nis_power_of_2(4) = 1 OK\nis_power_of_2(5) = 0 OK\nis_power_of_2(8) = 1 OK\nis_power_of_2(16) = 1 OK\nis_power_of_2(1024) = 1 OK\nis_power_of_2(1023) = 0 OK\nis_power_of_2(4294967295) = 0 OK\nis_power_of_2(2147483648) = 1 OK\nis_power_of_2(2147483647) = 0 OK\nis_power_of_2(6) = 0 OK\nis_power_of_2(7) = 0 OK\n",
+   "max": "=== max ===\nmax({2,0,1,4,4,763,2937}, 7) = 2937 (attendu 2937) OK\nmax({-5,-1,-42}, 3) = -1 (attendu -1) OK\nmax({7}, 1) = 7 (attendu 7) OK\nmax({INT_MIN,INT_MAX,0}, 3) = 2147483647 (attendu 2147483647) OK\nmax(t1, 0) = 0 (attendu 0) OK\n",
+   "print_bits": "=== print_bits (attendu à gauche, obtenu à droite) ===\n|00000000| : |00000000|\n|00000001| : |00000001|\n|00000010| : |00000010|\n|01000010| : |01000010|\n|11111111| : |11111111|\n|10000000| : |10000000|\n",
+   "reverse_bits": "=== reverse_bits ===\nreverse_bits(0)   = 0 (attendu 0) OK\nreverse_bits(1)   = 128 (attendu 128) OK\nreverse_bits(2)   = 64 (attendu 64) OK\nreverse_bits(0x26)= 100 (0010 0110 -> 0110 0100 = 100) OK\nreverse_bits(255) = 255 (attendu 255) OK\n",
+   "swap_bits": "=== swap_bits ===\nswap_bits(0)    = 0 (attendu 0) OK\nswap_bits(0x41) = 20 (0100 0001 -> 0001 0100 = 20) OK\nswap_bits(0x53) = 53 (0101 0011 -> 0011 0101 = 53) OK\nswap_bits(255)  = 255 (attendu 255) OK\nswap_bits(1)    = 16 (attendu 16) OK\n"
+  },
+  "level_3": {
+   "ft_atoi_base": "1244595\n1244595\n-170\n5\n2\n27\n0\n2147483647\n-2147483648\n42\n-42\n0\n0\n",
+   "ft_list_size": "3\n1\n0\n",
+   "ft_range": "1 2 3 \n-1 0 1 2 \n0 \n0 -1 -2 -3 \n5 4 \n",
+   "ft_rrange": "3 2 1 \n2 1 0 -1 \n0 \n-3 -2 -1 0 \n4 5 \n",
+   "lcm": "36\n35\n0\n0\n0\n1\n4294967295\n65536\n"
+  },
+  "level_4": {
+   "flood_fill": "--- Exemple du sujet (begin = {7, 4}) ---\n11111111\n10001001\n10010001\n10110001\n11100001\n\nFFFFFFFF\nF000F00F\nF00F000F\nF0FF000F\nFFF0000F\n\n--- Zone entièrement remplie (begin = {0, 0}) ---\nFFF\nFFF\n\n--- Pas de remplissage en diagonale ---\nFx0\nx0x\n0x0\n\n",
+   "ft_itoa": "ft_itoa(0) -> \"0\"\nft_itoa(1) -> \"1\"\nft_itoa(42) -> \"42\"\nft_itoa(-42) -> \"-42\"\nft_itoa(1000) -> \"1000\"\nft_itoa(-1000) -> \"-1000\"\nft_itoa(2147483647) -> \"2147483647\"\nft_itoa(-2147483648) -> \"-2147483648\"\n(attendu : 0, 1, 42, -42, 1000, -1000, 2147483647, -2147483648)\n",
+   "ft_list_foreach": "--- Liste vide (aucun affichage attendu) ---\n--- Liste d'un seul élément ---\n[world]\n--- Liste de 3 éléments : affichage ---\n[début]\n[hello]\n[world]\n--- Même liste, passage en majuscules, puis re-affichage ---\n[DéBUT]\n[HELLO]\n[WORLD]\n",
+   "ft_list_remove_if": "--- Liste vide ---\n(liste vide)\nNULL\n\n--- Aucun élément à supprimer ---\nAvant  : [abc] -> NULL\nAprès suppression de \"zzz\" : [abc] -> NULL\n\n--- Un seul élément, supprimé ---\nAvant  : [abc] -> NULL\nAprès suppression de \"abc\" : (liste vide)\nNULL\n\n--- Suppression en tête ---\nAvant  : [x] -> [y] -> [z] -> NULL\nAprès suppression de \"x\" : [y] -> [z] -> NULL\n\n--- Suppressions multiples (dont tête) ---\nAvant  : [a] -> [b] -> [a] -> [c] -> NULL\nAprès suppression de \"a\" : [b] -> [c] -> NULL\n\n--- Tous les éléments supprimés ---\nAvant  : [k] -> [k] -> [k] -> NULL\nAprès suppression de \"k\" : (liste vide)\nNULL\n\n",
+   "ft_split": "ft_split(\"\") :\n  tab[0] = NULL (doit être NULL)\n\nft_split(\"   \t \n  \") :\n  tab[0] = NULL (doit être NULL)\n\nft_split(\"mot\") :\n  tab[0] = \"mot\"\n  tab[1] = NULL (doit être NULL)\n\nft_split(\"  un deux\t trois\nquatre  \") :\n  tab[0] = \"un\"\n  tab[1] = \"deux\"\n  tab[2] = \"trois\"\n  tab[3] = \"quatre\"\n  tab[4] = NULL (doit être NULL)\n\nft_split(\"a\tb c\nd\") :\n  tab[0] = \"a\"\n  tab[1] = \"b\"\n  tab[2] = \"c\"\n  tab[3] = \"d\"\n  tab[4] = NULL (doit être NULL)\n\n",
+   "sort_int_tab": "Avant : []\nAprès : []\n\nAvant : [42]\nAprès : [42]\n\nAvant : [1, 2, 3, 4]\nAprès : [1, 2, 3, 4]\n\nAvant : [5, 4, 3, 2, 1]\nAprès : [1, 2, 3, 4, 5]\n\nAvant : [3, 1, 2, 1, 3, 1]\nAprès : [1, 1, 1, 2, 3, 3]\n\nAvant : [-5, 10, -2147483648, 0, 2147483647, -1]\nAprès : [-2147483648, -5, -1, 0, 10, 2147483647]\n\n",
+   "sort_list": "--- Liste vide ---\nAprès : \n\n--- Un seul élément ---\nAvant  : 42\nAprès : 42\n\n--- Déjà trié ---\nAvant  : 1 -> 2 -> 3 -> 4\nAprès : 1 -> 2 -> 3 -> 4\n\n--- Ordre inversé ---\nAvant  : 5 -> 4 -> 3 -> 2 -> 1\nAprès : 1 -> 2 -> 3 -> 4 -> 5\n\n--- Avec doublons ---\nAvant  : 3 -> 1 -> 2 -> 1 -> 3\nAprès : 1 -> 1 -> 2 -> 3 -> 3\n\n--- Tri décroissant (cmp inversé) ---\nAvant  : 1 -> 2 -> 3 -> 4\nAprès : 4 -> 3 -> 2 -> 1\n\n"
+  }
+ }
+}
