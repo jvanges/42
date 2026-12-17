@@ -16,7 +16,7 @@ char	*ft_itoa(int nbr)
 		nbr /= 10;
 	if (!(str = malloc(len + 1)))
 		return (NULL);
-	str[len] = '\0';
+	str[len] = 0;
 	if (n < 0)
 	{
 		str[0] = '-';
