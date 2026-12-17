@@ -4,7 +4,7 @@
 ** Parcours en profondeur récursif dans les quatre directions cardinales.
 */
 
-#include "../flood_fill.h"
+#include "flood_fill.h"
 
 static void	remplir_zone(char **tab, t_point size, t_point cur, char cible)
 {

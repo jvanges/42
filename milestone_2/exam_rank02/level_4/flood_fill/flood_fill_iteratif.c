@@ -4,7 +4,7 @@
 ** Parcours en profondeur itératif utilisant une pile allouée dynamiquement.
 */
 
-#include "../flood_fill.h"
+#include "flood_fill.h"
 #include <stdlib.h>
 
 void	flood_fill(char **tab, t_point size, t_point begin)
