@@ -21,8 +21,7 @@ void	rstr_cap(char *str)
 		c = *str;
 		if (c >= 'A' && c <= 'Z')
 			c += 32;
-		if ((str[1] == ' ' || str[1] == '\t' || str[1] == '\0')
-			&& c >= 'a' && c <= 'z')
+		if ((str[1] == ' ' || str[1] == '\t' || str[1] == '\0') && c >= 'a' && c <= 'z')
 			c -= 32;
 		write(1, &c, 1);
 		str++;
