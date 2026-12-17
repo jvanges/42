@@ -21,10 +21,28 @@ void	rstr_cap(char *str)
 		c = *str;
 		if (c >= 'A' && c <= 'Z')
 			c += 32;
-		if ((str[1] == ' ' || str[1] == '\t' || str[1] == '\0')
-			&& c >= 'a' && c <= 'z')
+		if ((str[1] == ' ' || str[1] == '\t' || str[1] == '\0') && c >= 'a' && c <= 'z')
 			c -= 32;
 		write(1, &c, 1);
+		str++;
+	}
+}
+
+/*
+** Version compacte, sans variable temporaire : la chaîne est modifiée
+** directement. Chaque majuscule est d'abord convertie en minuscule. Si le
+** caractère suivant est un espace, une tabulation ou la fin de la chaîne,
+** la dernière lettre du mot est convertie en majuscule.
+*/
+void	rstr_cap_compact(char *str)
+{
+	while (*str)
+	{
+		if (*str >= 'A' && *str <= 'Z')
+			*str += 32;
+		if ((str[1] == ' ' || str[1] == '\t' || str[1] == '\0') && *str >= 'a' && *str <= 'z')
+			*str -= 32;
+		write(1, str, 1);
 		str++;
 	}
 }
