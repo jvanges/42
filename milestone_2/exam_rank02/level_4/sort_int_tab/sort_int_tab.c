@@ -12,10 +12,13 @@
 */
 void	sort_int_tab(int *tab, unsigned int size)
 {
-	unsigned int	i = 0;
+	unsigned int	i;
 	int				tmp;
 
-	while (i + 1 < size)
+	if (size < 2)
+		return ;
+	i = 0;
+	while (i < size - 1)
 	{
 		if (tab[i] > tab[i + 1])
 		{
