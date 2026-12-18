@@ -27,11 +27,11 @@ int	count_word(char *str)
 
 char	**ft_split(char *str)
 {
-	char	**tab = malloc(sizeof(char *) * (count_word(str) + 1));
+	char	**tab;
 	int		i = 0;
 	int		j = 0;
 
-	if (!tab)
+	if (!(tab = malloc(sizeof(char *) * (count_word(str) + 1))))
 		return (NULL);
 	while (str[i])
 	{
@@ -43,8 +43,7 @@ char	**ft_split(char *str)
 		int end = i; // juste après le mot
 		if (end > start)
 		{
-			tab[j] = malloc(end - start + 1);
-			if (!tab[j])
+			if (!(tab[j] = malloc(end - start + 1)))
 				return (NULL);
 			int k = 0;
 			while (start < end)
