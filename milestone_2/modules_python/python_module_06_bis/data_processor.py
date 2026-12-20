@@ -5,7 +5,7 @@ from typing import Any
 
 
 class DataProcessor(ABC):
-    """Interface commune et stockage FIFO des données traitées."""
+    """Interface commune et file de données premier entré, premier sorti."""
 
     def __init__(self, name: str) -> None:
         self.name = name

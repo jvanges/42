@@ -9,8 +9,8 @@ class Creature(ABC):
     def __init__(self, name: str, entity_type: str) -> None:
         self.name = name
         self.type = entity_type
-        # Avec l'héritage multiple, super() suit la MRO et peut donc aussi
-        # initialiser TransformCapability au lieu de viser directement object.
+        # Avec l'héritage multiple, super() suit l'ordre de résolution des
+        # méthodes et peut initialiser TransformCapability avant object.
         super().__init__()
 
     @abstractmethod

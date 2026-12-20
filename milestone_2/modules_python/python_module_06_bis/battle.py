@@ -8,7 +8,7 @@ def test_factory(factory: CreatureFactory) -> None:
     print("Testing factory")
     for creature in (factory.create_base(), factory.create_evolved()):
         # La variable est typée Creature, mais attack exécute la version de
-        # l'entité réellement créée par la fabrique (dynamic dispatch).
+        # l'entité réellement créée par la fabrique (liaison dynamique).
         print(creature.describe())
         print(creature.attack())
 

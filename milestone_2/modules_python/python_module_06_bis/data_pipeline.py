@@ -12,7 +12,7 @@ from data_processor import (
 
 # Un Protocol décrit une structure attendue, pas une famille d'héritage.
 # Une classe est donc compatible si elle possède cette méthode, même sans
-# hériter d'ExportPlugin : c'est le principe du duck typing.
+# hériter d'ExportPlugin : c'est le principe du typage structurel.
 class ExportPlugin(Protocol):
     """Contrat structurel attendu des modules d'export."""
 
