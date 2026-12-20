@@ -24,12 +24,17 @@ class DataStream:
         """Traite chaque élément sans interrompre le flux en cas d'erreur."""
         for element in stream:
             for processor in self._processors:
+                # Python appelle la méthode validate de la classe concrète :
+                # le polymorphisme sélectionne ainsi le bon comportement.
                 if processor.validate(element):
                     try:
                         processor.ingest(element)
                     except ValueError as error:
                         print(f"DataStream error - {error}")
+                    # Un élément est confié à un seul processeur.
                     break
+            # Ce else appartient au for : il s'exécute sans break, donc
+            # uniquement lorsqu'aucun processeur n'a accepté l'élément.
             else:
                 print(
                     "DataStream error - Can't process element in stream: "

@@ -7,6 +7,8 @@ from .strategies import (
     NormalStrategy,
 )
 
+# Le tournoi importe ces stratégies sans dépendre de leur implémentation
+# interne ; ajouter une stratégie ne change pas son algorithme de duels.
 __all__ = [
     "AggressiveStrategy",
     "BattleStrategy",

@@ -7,6 +7,8 @@ class TransformCapability(ABC):
     """Ajoute un état transformé aux seules entités compatibles."""
 
     def __init__(self) -> None:
+        # Cet état n'existe que chez les entités qui choisissent
+        # cette capacité.
         self._transformed = False
         super().__init__()
 

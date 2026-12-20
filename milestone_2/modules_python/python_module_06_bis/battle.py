@@ -7,6 +7,8 @@ def test_factory(factory: CreatureFactory) -> None:
     """Utilise une famille sans connaître ses classes concrètes."""
     print("Testing factory")
     for creature in (factory.create_base(), factory.create_evolved()):
+        # La variable est typée Creature, mais attack exécute la version de
+        # l'entité réellement créée par la fabrique (dynamic dispatch).
         print(creature.describe())
         print(creature.attack())
 

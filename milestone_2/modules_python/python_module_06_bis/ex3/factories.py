@@ -18,6 +18,8 @@ class CreatureFactory(ABC):
         """Crée une nouvelle entité évoluée."""
 
 
+# Les fabriques concrètes choisissent les classes à instancier, mais leur
+# interface ne révèle à l'appelant que le type abstrait Creature.
 class FlameFactory(CreatureFactory):
     """Fabrique la famille de feu."""
 

@@ -24,6 +24,8 @@ class Pyrodon(Creature):
         return "Pyrodon uses Flamethrower!"
 
 
+# La capacité est ajoutée par héritage multiple, sans modifier Creature.
+# Les familles de feu ci-dessus restent donc dépourvues de transformation.
 class Shiftling(Creature, TransformCapability):
     """Créature de base capable de se transformer."""
 

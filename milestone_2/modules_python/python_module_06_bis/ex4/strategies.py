@@ -40,6 +40,8 @@ class AggressiveStrategy(BattleStrategy):
     """Exploit la transformation sans vérifier la famille concrète."""
 
     def is_valid(self, creature: Creature) -> bool:
+        # On teste une capacité, jamais un nom de famille
+        # ou une classe concrète.
         return isinstance(creature, TransformCapability)
 
     def act(self, creature: Creature) -> None:
@@ -48,6 +50,8 @@ class AggressiveStrategy(BattleStrategy):
                 f"Invalid Creature '{creature.name}' "
                 "for this aggressive strategy"
             )
+        # L'ordre est essentiel : attack consulte l'état modifié par transform,
+        # puis revert ramène l'entité à son état initial pour le prochain duel.
         print(creature.transform())
         print(creature.attack())
         print(creature.revert())

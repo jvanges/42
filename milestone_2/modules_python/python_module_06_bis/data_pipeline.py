@@ -10,6 +10,9 @@ from data_processor import (
 )
 
 
+# Un Protocol décrit une structure attendue, pas une famille d'héritage.
+# Une classe est donc compatible si elle possède cette méthode, même sans
+# hériter d'ExportPlugin : c'est le principe du duck typing.
 class ExportPlugin(Protocol):
     """Contrat structurel attendu des modules d'export."""
 
@@ -23,6 +26,8 @@ class CSVExportPlugin:
 
     @staticmethod
     def _escape(value: str) -> str:
+        # Les virgules et retours à la ligne imposent des guillemets autour
+        # du champ ; chaque guillemet interne est doublé selon le format CSV.
         if any(character in value for character in (",", '"', "\n", "\r")):
             return '"' + value.replace('"', '""') + '"'
         return value
@@ -37,6 +42,8 @@ class JSONExportPlugin:
 
     @staticmethod
     def _escape(value: str) -> str:
+        # Le sujet interdit le module json : on échappe donc manuellement les
+        # caractères qui pourraient casser la chaîne JSON produite.
         replacements = {
             "\\": "\\\\",
             '"': '\\"',
@@ -92,10 +99,15 @@ class DataStream:
     def output_pipeline(self, nb: int, plugin: ExportPlugin) -> None:
         """Consomme nb éléments par processeur et les transmet au module."""
         for processor in self._processors:
+            # min évite de lire un processeur vide. Chaque output retire une
+            # valeur, mais conserve son rang global dans les clés JSON.
             output = [
                 processor.output()
                 for _ in range(min(nb, processor.remaining))
             ]
+            # Seule la méthode process_output compte : le plugin concret peut
+            # produire du CSV, du JSON ou un autre format sans modifier
+            # le code du pipeline.
             plugin.process_output(output)
 
     def print_processors_stats(self) -> None:

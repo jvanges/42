@@ -21,6 +21,7 @@ class DataProcessor(ABC):
         """Traite et stocke les données fournies."""
 
     def _store(self, values: list[str]) -> None:
+        # Le rang est définitif : il ne change pas après une extraction.
         for value in values:
             self._data.append((self._total_processed, value))
             self._total_processed += 1
@@ -29,6 +30,7 @@ class DataProcessor(ABC):
         """Extrait la plus ancienne donnée et son rang de traitement."""
         if not self._data:
             raise IndexError("No ingested data available")
+        # L'indice 0 implémente une file FIFO : premier entré, premier sorti.
         return self._data.pop(0)
 
     @property
