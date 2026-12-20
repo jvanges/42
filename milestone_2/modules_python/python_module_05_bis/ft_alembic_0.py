@@ -1,5 +1,6 @@
 """Teste l’accès direct au module elements de la racine."""
 
+# L’import du module impose l’appel qualifié elements.create_fire().
 import elements
 
 

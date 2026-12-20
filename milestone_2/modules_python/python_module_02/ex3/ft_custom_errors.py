@@ -44,10 +44,12 @@ def test_custom_errors() -> None:
         print(f"Caught WaterError: {error}")
 
     print("Testing catching all garden errors...")
+    # Chaque élément de la liste est une fonction capable de lever une erreur.
     for raise_error in [raise_plant_error, raise_water_error]:
         try:
             raise_error()
         except GardenError as error:
+            # La classe parente intercepte aussi ses exceptions dérivées.
             print(f"Caught GardenError: {error}")
 
 

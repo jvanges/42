@@ -1,5 +1,6 @@
 """Inspecte l’environnement Python et guide sa mise en isolation."""
 
+# Ces modules standard décrivent les chemins et l’interpréteur actifs.
 import os
 import site
 import sys
@@ -8,6 +9,7 @@ import sys
 def package_installation_path() -> str:
     """Retourne le dossier d’installation des paquets de l’interpréteur."""
     paths = site.getsitepackages()
+    # Le premier chemin système est privilégié, avec un repli utilisateur.
     if paths:
         return paths[0]
     return site.getusersitepackages()
@@ -15,8 +17,10 @@ def package_installation_path() -> str:
 
 def main() -> None:
     """Affiche l’état de l’environnement virtuel courant."""
+    # La différence des préfixes signale un environnement virtuel actif.
     in_virtual_environment = sys.prefix != sys.base_prefix
 
+    # Hors environnement virtuel, le programme explique comment en créer un.
     if not in_virtual_environment:
         print("LABORATORY STATUS: You are working in the open")
         print(f"Current Python: {sys.executable}")

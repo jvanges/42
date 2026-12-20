@@ -20,6 +20,7 @@ ACTIONS = [
 def gen_event() -> typing.Generator[tuple[str, str], None, None]:
     """Produit sans fin un couple joueur-action aléatoire."""
     while True:
+        # yield fournit un tuple à la demande puis suspend le générateur.
         yield (random.choice(PLAYERS), random.choice(ACTIONS))
 
 
@@ -35,6 +36,7 @@ def main() -> None:
     """Affiche un flux puis consomme une liste de dix événements."""
     print("=== Game Data Stream Processor ===")
     stream = gen_event()
+    # Chaque appel à next() reprend le générateur jusqu'au prochain yield.
     for index in range(1000):
         name, action = next(stream)
         print(f"Event {index}: Player {name} did action {action}")

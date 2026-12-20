@@ -19,11 +19,14 @@ def main() -> None:
     ]
     print(f"Initial list of players: {players}")
 
+    # Ces compréhensions créent des listes sans modifier la liste initiale.
     capitalized_names = [name.capitalize() for name in players]
     already_capitalized = [name for name in players if name[0].isupper()]
     print(f"New list with all names capitalized: {capitalized_names}")
     print(f"New list of capitalized names only: {already_capitalized}")
 
+    # Une compréhension de dictionnaire associe chaque nom à son score ;
+    # la seconde ne conserve que les paires dont le score dépasse la moyenne.
     scores = {name: random.randint(0, 1000) for name in capitalized_names}
     average = sum(scores.values()) / len(scores)
     high_scores = {

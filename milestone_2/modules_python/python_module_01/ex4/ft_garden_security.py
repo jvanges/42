@@ -9,6 +9,7 @@ class Plant:
         growth_rate: float = 0.8,
         aging_rate: int = 1,
     ) -> None:
+        """Initialise la plante en validant sa taille et son âge."""
         self._name: str = name
         self._height: float = 0.0
         self._age: int = 0
@@ -18,6 +19,7 @@ class Plant:
         self.set_age(age)
 
     def set_height(self, height: float) -> bool:
+        """Modifie la hauteur si elle est positive ou nulle."""
         if height < 0:
             print(f"{self._name}: Error, height can't be negative")
             return False
@@ -25,6 +27,7 @@ class Plant:
         return True
 
     def set_age(self, age: int) -> bool:
+        """Modifie l'âge s'il est positif ou nul."""
         if age < 0:
             print(f"{self._name}: Error, age can't be negative")
             return False
@@ -48,11 +51,13 @@ class Plant:
 
 
 def main() -> None:
+    """Vérifie l'acceptation des valeurs valides et le rejet des autres."""
     print("=== Garden Security System ===")
     rose = Plant("Rose", 15.0, 10)
     print("Plant created: ", end="")
     rose.show()
 
+    # Le booléen renvoyé par chaque setter indique si la mise à jour a réussi.
     if rose.set_height(25.0):
         print(f"Height updated: {rose.get_height():.0f}cm")
     if rose.set_age(30):

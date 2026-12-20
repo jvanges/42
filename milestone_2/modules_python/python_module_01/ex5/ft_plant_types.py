@@ -9,6 +9,7 @@ class Plant:
         growth_rate: float = 0.8,
         aging_rate: int = 1,
     ) -> None:
+        """Initialise la plante en validant sa taille et son âge."""
         self._name: str = name
         self._height: float = 0.0
         self._age: int = 0
@@ -18,6 +19,7 @@ class Plant:
         self.set_age(age)
 
     def set_height(self, height: float) -> bool:
+        """Modifie la hauteur si elle est positive ou nulle."""
         if height < 0:
             print(f"{self._name}: Error, height can't be negative")
             return False
@@ -25,6 +27,7 @@ class Plant:
         return True
 
     def set_age(self, age: int) -> bool:
+        """Modifie l'âge s'il est positif ou nul."""
         if age < 0:
             print(f"{self._name}: Error, age can't be negative")
             return False
@@ -48,6 +51,8 @@ class Plant:
 
 
 class Flower(Plant):
+    """Fleur dotée d'une couleur et d'un état de floraison."""
+
     def __init__(
         self,
         name: str,
@@ -62,9 +67,11 @@ class Flower(Plant):
         self._bloomed: bool = False
 
     def bloom(self) -> None:
+        """Passe l'état de floraison à True."""
         self._bloomed = True
 
     def show(self) -> None:
+        """Complète l'affichage commun avec les données de la fleur."""
         super().show()
         print(f"Color: {self._color}")
         if self._bloomed:
@@ -74,6 +81,8 @@ class Flower(Plant):
 
 
 class Tree(Plant):
+    """Arbre caractérisé par le diamètre de son tronc."""
+
     def __init__(
         self,
         name: str,
@@ -91,11 +100,14 @@ class Tree(Plant):
         )
 
     def show(self) -> None:
+        """Ajoute le diamètre du tronc à l'affichage de la plante."""
         super().show()
         print(f"Trunk diameter: {self._trunk_diameter:.1f}cm")
 
 
 class Vegetable(Plant):
+    """Légume associé à une saison et à une valeur nutritionnelle."""
+
     def __init__(
         self,
         name: str,
@@ -108,10 +120,12 @@ class Vegetable(Plant):
         self._nutritional_value: float = 0.0
 
     def grow(self) -> None:
+        """Fait grandir le légume et augmente sa valeur nutritionnelle."""
         super().grow()
         self._nutritional_value += 0.5
 
     def age(self) -> None:
+        """Fait vieillir le légume et augmente sa valeur nutritionnelle."""
         super().age()
         self._nutritional_value += 0.5
 
@@ -122,6 +136,7 @@ class Vegetable(Plant):
 
 
 def main() -> None:
+    """Démontre les comportements propres à chaque type de plante."""
     print("=== Garden Plant Types ===")
 
     print("=== Flower")
@@ -141,6 +156,7 @@ def main() -> None:
     tomato = Vegetable("Tomato", 5.0, 10, "April")
     tomato.show()
     print("[make tomato grow and age for 20 days]")
+    # Les méthodes redéfinies mettent aussi à jour la valeur nutritionnelle.
     for _day in range(20):
         tomato.grow()
         tomato.age()

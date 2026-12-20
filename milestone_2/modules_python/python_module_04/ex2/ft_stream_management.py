@@ -24,6 +24,7 @@ def main() -> None:
     print("=== Cyber Archives Recovery & Preservation ===")
     print(f"Accessing file '{file_name}'")
 
+    # Les erreurs d'ouverture OSError sont envoyées sur stderr, pas stdout.
     try:
         file: typing.IO[str] = open(file_name, "r")
     except OSError as error:
@@ -49,7 +50,9 @@ def main() -> None:
     print("---")
 
     sys.stdout.write("Enter new file name (or empty): ")
+    # flush() force l'affichage du message avant d'attendre la saisie.
     sys.stdout.flush()
+    # readline() lit stdin ; rstrip() enlève uniquement la fin de ligne.
     new_file_name = sys.stdin.readline().rstrip("\r\n")
 
     if new_file_name == "":

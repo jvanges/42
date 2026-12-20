@@ -6,6 +6,7 @@ import sys
 def parse_inventory(parameters: list[str]) -> dict[str, int]:
     """Retient le premier exemplaire valide de chaque objet."""
     inventory: dict[str, int] = {}
+    # Le dictionnaire associe chaque nom d'objet à une quantité entière.
     for parameter in parameters:
         parts = parameter.split(":")
         if len(parts) != 2 or not parts[0] or not parts[1]:
@@ -62,6 +63,7 @@ def main() -> None:
     print(f"Got inventory: {inventory}")
     print(f"Item list: {list(inventory.keys())}")
 
+    # values() parcourt les quantités, tandis que keys() parcourt les objets.
     total = sum(inventory.values())
     print(f"Total quantity of the {len(inventory)} items: {total}")
     print_quantities(inventory, total)

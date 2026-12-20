@@ -6,8 +6,10 @@ def main() -> None:
     print("=== Kaboom 1 ===")
     print("Access to alchemy/grimoire/dark_spellbook.py directly")
     print("Test import now - THIS WILL RAISE AN UNCAUGHT EXCEPTION")
+    # L’import local déclenche le cycle obscur après les premiers affichages.
     from alchemy.grimoire.dark_spellbook import dark_spell_record
 
+    # Cet appel n’est atteint que si l’import circulaire n’a pas échoué.
     result = dark_spell_record("Dark Fantasy", "Bats and arsenic")
     print(f"Testing record dark spell: {result}")
 

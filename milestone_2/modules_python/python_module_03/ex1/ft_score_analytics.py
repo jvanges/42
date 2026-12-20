@@ -8,6 +8,8 @@ def main() -> None:
     print("=== Player Score Analytics ===")
     scores: list[int] = []
 
+    # int() déclenche ValueError pour une chaîne non numérique : le
+    # paramètre fautif est signalé sans interrompre l'analyse des autres.
     for parameter in sys.argv[1:]:
         try:
             scores.append(int(parameter))

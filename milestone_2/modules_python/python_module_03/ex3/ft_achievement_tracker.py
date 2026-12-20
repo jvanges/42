@@ -39,6 +39,8 @@ def main() -> None:
     for name, achievements in players:
         print(f"Player {name}: {achievements}")
 
+    # L'union réunit les succès sans doublon.
+    # L'intersection conserve ceux qui sont communs aux quatre joueurs.
     distinct = players[0][1].union(
         players[1][1], players[2][1], players[3][1]
     )
@@ -53,6 +55,7 @@ def main() -> None:
         for other_name, other_achievements in players:
             if other_name != name:
                 others = others.union(other_achievements)
+        # La différence retire les succès possédés par au moins un autre.
         print(f"Only {name} has: {achievements.difference(others)}")
 
     all_achievements = set(ACHIEVEMENTS)

@@ -1,5 +1,6 @@
 """Vérifie les dépendances externes sans interrompre le programme."""
 
+# importlib permet de tester les dépendances sans imports statiques.
 import importlib
 
 
@@ -14,6 +15,7 @@ def main() -> None:
     print("REAGENT STATUS: Loading reagents...")
     print("\nChecking dependencies:")
 
+    # Chaque import est tenté séparément afin de recenser tous les manquants.
     for name, purpose in reagents.items():
         try:
             module = importlib.import_module(name)

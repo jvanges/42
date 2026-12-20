@@ -39,6 +39,7 @@ class Plant:
         growth_rate: float = 0.8,
         aging_rate: int = 1,
     ) -> None:
+        """Initialise la plante et son compteur de statistiques."""
         self._name: str = name
         self._height: float = 0.0
         self._age: int = 0
@@ -50,16 +51,19 @@ class Plant:
 
     @staticmethod
     def is_older_than_a_year(age: int) -> bool:
+        """Renvoie True si l'âge fourni dépasse une année."""
         return age > 365
 
     @classmethod
     def anonymous(cls) -> "Plant":
+        """Crée une plante anonyme avec la classe appelante."""
         return cls("Unknown plant", 0.0, 0)
 
     def get_name(self) -> str:
         return self._name
 
     def set_height(self, height: float) -> bool:
+        """Modifie la hauteur si elle est positive ou nulle."""
         if height < 0:
             print(f"{self._name}: Error, height can't be negative")
             return False
@@ -67,6 +71,7 @@ class Plant:
         return True
 
     def set_age(self, age: int) -> bool:
+        """Modifie l'âge s'il est positif ou nul."""
         if age < 0:
             print(f"{self._name}: Error, age can't be negative")
             return False
@@ -80,14 +85,17 @@ class Plant:
         return self._age
 
     def grow(self) -> None:
+        """Comptabilise puis applique une étape de croissance."""
         self._stats.record_grow()
         self.set_height(self._height + self._growth_rate)
 
     def age(self) -> None:
+        """Comptabilise puis applique une étape de vieillissement."""
         self._stats.record_age()
         self.set_age(self._age + self._aging_rate)
 
     def show(self) -> None:
+        """Comptabilise l'affichage, puis montre l'état de la plante."""
         self._stats.record_show()
         print(f"{self._name}: {self._height:.1f}cm, {self._age} days old")
 
@@ -96,6 +104,8 @@ class Plant:
 
 
 class Flower(Plant):
+    """Fleur avec couleur et floraison, suivie par les statistiques."""
+
     def __init__(
         self,
         name: str,
@@ -110,9 +120,11 @@ class Flower(Plant):
         self._bloomed: bool = False
 
     def bloom(self) -> None:
+        """Passe l'état de floraison à True."""
         self._bloomed = True
 
     def show(self) -> None:
+        """Complète l'affichage commun avec les données de la fleur."""
         super().show()
         print(f"Color: {self._color}")
         if self._bloomed:
@@ -122,6 +134,8 @@ class Flower(Plant):
 
 
 class Tree(Plant):
+    """Arbre qui comptabilise aussi la production d'ombre."""
+
     def __init__(
         self,
         name: str,
@@ -133,6 +147,7 @@ class Tree(Plant):
         self._trunk_diameter: float = trunk_diameter
 
     def produce_shade(self) -> None:
+        """Comptabilise et affiche l'ombre produite par l'arbre."""
         self._stats.record_shade()
         print(
             f"Tree {self._name} now produces a shade of "
@@ -144,11 +159,14 @@ class Tree(Plant):
         print(f"Trunk diameter: {self._trunk_diameter:.1f}cm")
 
     def display_stats(self) -> None:
+        """Ajoute le compteur d'ombre aux statistiques communes."""
         super().display_stats()
         self._stats.display_shade()
 
 
 class Seed(Flower):
+    """Graine qui hérite de Flower et produit des semences en fleurissant."""
+
     def __init__(
         self,
         name: str,
@@ -167,6 +185,7 @@ class Seed(Flower):
         self._seeds: int = 0
 
     def bloom(self) -> None:
+        """Déclenche la floraison héritée et fixe le nombre de semences."""
         super().bloom()
         self._seeds = 42
 
@@ -182,6 +201,7 @@ def display_statistics(plant: Plant) -> None:
 
 
 def main() -> None:
+    """Teste les méthodes de classe et le polymorphisme des plantes."""
     print("=== Garden statistics ===")
 
     print("=== Check year-old")

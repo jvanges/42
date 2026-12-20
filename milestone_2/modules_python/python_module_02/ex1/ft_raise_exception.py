@@ -1,11 +1,13 @@
 def input_temperature(temp_str: str) -> int:
     """Convertit et valide une température adaptée aux plantes."""
     temperature = int(temp_str)
+    # raise interrompt la fonction si la température dépasse la limite haute.
     if temperature > 40:
         raise ValueError(
             f"{temperature}°C is too hot for plants (max 40°C)"
         )
     if temperature < 0:
+        # La limite basse est zéro degré inclus.
         raise ValueError(
             f"{temperature}°C is too cold for plants (min 0°C)"
         )
@@ -22,6 +24,7 @@ def test_temperature() -> None:
         except ValueError as error:
             print(f"Caught input_temperature error: {error}")
         else:
+            # Sans exception, la température convertie et validée est affichée.
             print(f"Temperature is now {temperature}°C")
     print("All tests completed - program didn't crash!")
 

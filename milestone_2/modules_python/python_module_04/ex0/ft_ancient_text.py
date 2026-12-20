@@ -14,6 +14,7 @@ def main() -> None:
     print("=== Cyber Archives Recovery ===")
     print(f"Accessing file '{file_name}'")
 
+    # OSError couvre notamment un fichier absent ou des droits insuffisants.
     try:
         file: typing.IO[str] = open(file_name, "r")
     except OSError as error:
@@ -28,6 +29,7 @@ def main() -> None:
     except OSError as error:
         print(f"Error reading file '{file_name}': {error}")
     finally:
+        # Ce bloc ferme le fichier même si la lecture déclenche une exception.
         file.close()
         print(f"File '{file_name}' closed.")
 

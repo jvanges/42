@@ -7,6 +7,8 @@ def get_player_pos() -> tuple[float, float, float]:
     """Demande des coordonnées jusqu'à obtenir trois nombres valides."""
     while True:
         try:
+            # Le déballage exige exactement trois valeurs séparées par des
+            # virgules, sinon split() provoque une ValueError.
             x, y, z = input(
                 "Enter new coordinates as floats in format 'x,y,z': "
             ).split(",")
@@ -22,6 +24,8 @@ def get_player_pos() -> tuple[float, float, float]:
                 print(f"Error on parameter '{value.strip()}': {error}")
                 break
         else:
+            # Le else du for n'est atteint que si aucune conversion n'échoue.
+            # Le tuple retourné est ordonné et immuable.
             return (coordinates[0], coordinates[1], coordinates[2])
 
 

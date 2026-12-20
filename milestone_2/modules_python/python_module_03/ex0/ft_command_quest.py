@@ -8,6 +8,8 @@ def main() -> None:
     print("=== Command Quest ===")
     print(f"Program name: {sys.argv[0]}")
 
+    # sys.argv contient le nom du programme suivi des arguments reçus.
+    # L'indice 0 est donc exclu pour compter uniquement les paramètres utiles.
     argument_count = len(sys.argv) - 1
     if argument_count == 0:
         print("No arguments provided!")

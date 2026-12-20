@@ -6,6 +6,8 @@ import typing
 
 def transform_data(content: str) -> str:
     """Ajoute le caractère d'archive à la fin de chaque ligne."""
+    # splitlines() retire les fins de ligne ; join() reconstruit le texte
+    # en ajoutant uniformément le séparateur d'archive à chaque ligne.
     return "".join(f"{line}#\n" for line in content.splitlines())
 
 
@@ -54,6 +56,7 @@ def main() -> None:
         return
 
     print(f"Saving data to '{new_file_name}'")
+    # Le mode « w » crée le fichier ou remplace son contenu existant.
     try:
         new_file: typing.IO[str] = open(new_file_name, "w")
     except OSError as error:

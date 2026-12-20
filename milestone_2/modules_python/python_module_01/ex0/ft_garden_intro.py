@@ -2,6 +2,7 @@
 
 
 def main() -> None:
+    """Déclare les données d'une plante et les affiche."""
     name: str = "Rose"
     height: int = 25
     age: int = 30

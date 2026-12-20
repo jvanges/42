@@ -2,8 +2,10 @@
 
 import os
 
+# python-dotenv charge la configuration locale depuis un fichier .env.
 from dotenv import load_dotenv
 
+# Les chemins de configuration sont relatifs au dossier de ce script.
 CONFIG_DIRECTORY = os.path.dirname(os.path.abspath(__file__))
 ENV_FILE = os.path.join(CONFIG_DIRECTORY, ".env")
 
@@ -20,9 +22,11 @@ def env_file_is_ignored() -> bool:
 
 def main() -> None:
     """Affiche la configuration effective et les avertissements utiles."""
+    # override=False préserve les variables déjà présentes.
     load_dotenv(dotenv_path=ENV_FILE, override=False)
     warnings: list[str] = []
 
+    # Les valeurs sûres et les avertissements sont préparés ici.
     configured_mode = os.getenv("MATRIX_MODE")
     if configured_mode is None:
         mode = "development"

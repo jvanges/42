@@ -7,7 +7,10 @@ def secure_archive(
     content: str = "",
 ) -> tuple[bool, str]:
     """Lit ou écrit un fichier et retourne le résultat de l'opération."""
+    # Le tuple associe un indicateur de réussite au contenu ou à un message.
     try:
+        # Chaque bloc with ferme automatiquement son fichier, même en cas
+        # d'exception ; OSError est converti en résultat d'échec ci-dessous.
         if action == "read":
             with open(file_name, "r") as file:
                 return (True, file.read())

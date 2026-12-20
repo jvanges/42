@@ -1,5 +1,6 @@
 """Teste les deux potions par des imports directs de fonctions."""
 
+# L’import direct lie les deux recettes sans passer par alchemy.__init__.
 from alchemy.potions import healing_potion, strength_potion
 
 
